@@ -163,6 +163,7 @@ def mark_mono(ink, ids=True, pfx="pj-mono"):
          f'''</g>
   <path d="{MOUTH}" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/>
   <path d="{FLAME}" fill="#000"/>
+  <g fill="#000"><circle cx="229" cy="318" r="5.5"/><circle cx="284" cy="310" r="4.5"/></g>
   <g fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke">{PAW_L[0]}{PAW_R[0]}</g>
 </mask></defs>''']
     s.append(f'<rect id="silhouette" x="0" y="0" width="512" height="512" fill="{ink}" mask="url(#{pfx}-m)"/>')

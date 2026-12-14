@@ -14,7 +14,7 @@ Primary lockup and standalone mark for **Pijar**, a night-spirit memecoin mascot
 
 ## Rationale
 - **Name.** *Pijar* is Indonesian for glowing or incandescent (as in *lampu pijar*). The whole system grows from that one idea: a small spirit of the night that keeps a warm ember alight.
-- **Family fit, original drawing.** Petang and Blanjet are round night spirits with wispy tendrils and glowing details on a deep night sky. Pijar keeps that family logic (night-spirit body, horn-like smoke wisps, wide glowing eyes, sparkles, deep blue and purple) but has its own silhouette: a round body that trails into a sideways smoke tail of two tapering strands curling up into small puffs, two wavy smoke wisps on top, and the ember held in its paws as the light of the whole mark. It is a spirit creature, not a person.
+- **Family fit, original drawing.** Petang and Blanjet are round night spirits with wispy tendrils and glowing details on a deep night sky. Pijar keeps that family logic (night-spirit body, horn-like smoke wisps, wide glowing eyes, sparkles, deep blue and purple) but has its own silhouette: a round body that trails into a sideways smoke tail that splits into two tapering tips and curls up into small puffs, two wavy smoke wisps on top, and the ember held in its paws as the light of the whole mark. It is a spirit creature, not a person.
 - **For memecoin traders on GIWA Sepolia.** Traders mostly meet a token as a tiny round icon in a wallet, a DEX list or a chat. So the mark is face-forward with oversized eyes and one warm accent (the ember) that pops against the indigo body; it stays recognisable at 16 px through a dedicated pixel-grid cut, and a ready token disc is included. The gold PJR pill makes the ticker easy to spot in lists and screenshots.
 - **For the Numen testnet community.** A friendly mascot gives the community something to share in avatars, stickers and posts; the white and single-colour versions work on any banner or one-ink print.
 - **Soft warm glow on a deep blue and purple palette.** The ember lights the body from below (a warm radial underlight), and the same ember sits on the *i* of the wordmark, tying the type to the mascot.
@@ -102,4 +102,4 @@ No third-party typeface, icon or stock element is in the logo; see [LICENSE.txt]
 | [`LICENSE.txt`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/LICENSE.txt) | Rights and third-party disclosure |
 | [`README.md`](https://github.com/Funero-Blockchain/pijar-logo-system#readme) | This file: rationale, usage, manifest |
 
-Rebuild: `cd source && python3 gen.py svg && python3 export.py` (writes `svg/` and `out/`; needs librsvg GI bindings, pycairo and Pillow).
+Rebuild: `cd source && python3 gen.py svg && python3 export.py` (writes `source/svg/` and `source/out/`; needs librsvg GI bindings, pycairo and Pillow).
