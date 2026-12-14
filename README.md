@@ -25,7 +25,7 @@ Primary lockup and standalone mark for **Pijar**, a night-spirit memecoin mascot
 ## Usage (short)
 - Light backgrounds: full colour or single colour. Dark backgrounds: reversed or single colour white. Busy photos: token disc or white.
 - Clear space: x = one quarter of the mark height on every side.
-- Minimum size: lockup 160 px wide on screen (30 mm print); master mark from 24 px; use the 16 px cut from 16 to 23 px; print mark 8 mm.
+- Minimum size: lockup 160 px wide on screen (30 mm print); master mark from 24 px; use the 16 px cut from 16 to 23 px; one-colour mark from 32 px (smaller: the one-colour 16 px cut); print mark 8 mm.
 - Colour values: Night Ink #17123F, Spirit Indigo #4A38B0 to #1E1660, Wisp Violet #7C66EE, Paw Violet #6E5AE0, Lilac Rim #B3A3FF, Ember Orange #FF7A2F, Ember Gold #FFC85A, Ember Core #FFF3C4, Spirit White #F6F3FF, Night Sky #0E0C2B, Cheek Blush #FF96B4 (cheeks, 45% opacity); supporting tones Pupil Glow #8C2F4E, Ember Haze #8A4C9E (16 px cut), Dusk #2A1F6E (token disc), White #FFFFFF.
 - Full detail: [usage note PNG](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.png) or [PDF](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.pdf).
 

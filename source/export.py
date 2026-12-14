@@ -193,6 +193,7 @@ rows = [("Primary lockup, screen", "160 px wide (tested, see comparison sheet); 
         ("Primary lockup, print", "30 mm wide"),
         ("Mark, master artwork", "24 px and up (app icon, avatar, token list)"),
         ("Mark, 16 to 23 px", "use the 16 px cut (pixel grid) files: favicon, tab, tiny token rows"),
+        ("Mark, one colour", "32 px and up; smaller, use the one-colour 16 px cut"),
         ("Mark, print", "8 mm high; one colour below 12 mm")]
 for k, (a, b) in enumerate(rows):
     text(d, (60, y + 48 + k * 36), a, 18, True)
