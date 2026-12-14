@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<title>Pijar mark, single colour Night Ink, for one-ink use on light backgrounds</title>
+<defs><mask id="pj-mono-m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+  <g fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"><path d="M198,128 C180,106 156,96 144,74 C132,52 148,30 170,36 C188,41 190,62 174,68 C172,56 160,58 164,70 C174,90 206,98 238,108 Z"/><path d="M314,128 C332,106 356,96 368,74 C380,52 364,30 342,36 C324,41 322,62 338,68 C340,56 352,58 348,70 C338,90 306,98 274,108 Z"/><path d="M256,98 C348,98 404,160 404,244 C404,300 394,338 374,364 C400,380 428,374 440,352 C446,404 402,442 336,442 C292,442 196,436 152,406 C120,384 108,320 108,244 C108,160 164,98 256,98 Z"/><ellipse cx="220" cy="384" rx="27" ry="20" transform="rotate(-30 220 384)"/><ellipse cx="292" cy="384" rx="27" ry="20" transform="rotate(30 292 384)"/></g>
+  <path d="M150,150 C176,124 214,112 256,112" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#000"><ellipse cx="208" cy="238" rx="41" ry="47"/><ellipse cx="304" cy="238" rx="41" ry="47"/></g>
+  <path d="M244,284 Q256,295 268,284" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/>
+  <path d="M256,306 C271,324 286,338 286,356 A30,30 0 0 1 226,356 C226,338 241,324 256,306 Z" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round"/>
+  <clipPath id="pj-mono-up"><rect x="0" y="0" width="512" height="374"/></clipPath>
+  <g fill="#000" stroke="#000" stroke-width="16" clip-path="url(#pj-mono-up)"><ellipse cx="220" cy="384" rx="27" ry="20" transform="rotate(-30 220 384)"/><ellipse cx="292" cy="384" rx="27" ry="20" transform="rotate(30 292 384)"/></g>
+  <g fill="#fff"><ellipse cx="220" cy="384" rx="27" ry="20" transform="rotate(-30 220 384)"/><ellipse cx="292" cy="384" rx="27" ry="20" transform="rotate(30 292 384)"/></g>
+</mask></defs>
+<rect id="silhouette" x="0" y="0" width="512" height="512" fill="#17123F" mask="url(#pj-mono-m)"/>
+<g id="pupils" fill="#17123F" fill-rule="evenodd"><path d="M181,245 A29,34 0 1 0 239,245 A29,34 0 1 0 181,245 Z M190,232 A10,10 0 1 0 210,232 A10,10 0 1 0 190,232 Z M216,260 A5,5 0 1 0 226,260 A5,5 0 1 0 216,260 Z"/><path d="M277,245 A29,34 0 1 0 335,245 A29,34 0 1 0 277,245 Z M286,232 A10,10 0 1 0 306,232 A10,10 0 1 0 286,232 Z M312,260 A5,5 0 1 0 322,260 A5,5 0 1 0 312,260 Z"/></g>
+<path id="ember-core" d="M256,334 C264,343 271,351 271,362 A15,15 0 0 1 241,362 C241,351 248,343 256,334 Z" fill="#17123F"/>
+<g id="sparkles" fill="#17123F"><path d="M426,108 Q426,132 450,132 Q426,132 426,156 Q426,132 402,132 Q426,132 426,108 Z"/><path d="M84,161 Q84,176 99,176 Q84,176 84,191 Q84,176 69,176 Q84,176 84,161 Z"/><path d="M440,279 Q440,290 451,290 Q440,290 440,301 Q440,290 429,290 Q440,290 440,279 Z"/></g>
+</svg>

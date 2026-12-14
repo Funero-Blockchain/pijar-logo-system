@@ -1,0 +1,18 @@
+Pijar logo system: rights and third-party disclosure
+
+Original work created for the Taskmarket brief "Design a logo system for Pijar" (TSK-3NMEZ8NG).
+The mascot, the wordmark letters and every other shape were drawn from scratch as vector geometry
+by the generator in source/gen.py. No font file, stock image, icon set, template or traced artwork
+is part of the logo. The two public style references (Petang and Blanjet logos) were viewed for
+style only; nothing was traced or copied from them.
+
+On acceptance of this entry the requester may use, modify, register and distribute the logo
+artwork and its files for the Pijar project without restriction or attribution.
+
+Third-party elements
+- Typeface in the logo: none (letters are custom geometry, already outlines; the SVGs contain no <text>).
+- Caption font on the two PNG sheets only (comparison sheet, usage note): DejaVu Sans,
+  Bitstream Vera / DejaVu free licence, permits commercial use. It is not part of the logo files.
+- Software used: Python, librsvg + cairo (render), Pillow (PNG sheets and favicon). Tools only; no
+  assets taken from them.
+- No watermark on any file.
