@@ -36,16 +36,22 @@ def f(v):
 
 
 # ---------------------------------------------------------------- mark shapes (512 x 512)
-BODY = ("M256,98 C348,98 404,160 404,244 C404,300 394,338 374,364 "
-        "C400,380 428,374 440,352 C446,404 402,442 336,442 "
-        "C292,442 196,436 152,406 C120,384 108,320 108,244 "
+BODY = ("M256,98 C348,98 404,160 404,244 C404,294 400,326 390,350 "
+        # tail: two tapering smoke strands that curl upward and trail off into the puffs
+        "C410,354 432,338 446,294 "
+        "C454,330 442,364 420,386 "
+        "C450,370 466,326 466,260 "
+        "C484,334 470,400 412,428 "
+        # soft rounded base
+        "C380,440 340,446 300,446 C240,446 182,432 152,408 "
+        "C120,382 108,320 108,244 "
         "C108,160 164,98 256,98 Z")
 TUFT_L = "M204,126 C186,108 182,90 190,74 C198,58 186,44 172,36 C200,38 214,58 208,78 C204,92 216,102 240,108 Z"
 TUFT_R = "M308,126 C326,108 330,90 322,74 C314,58 326,44 340,36 C312,38 298,58 304,78 C308,92 296,102 272,108 Z"
 PAW_L = ('<ellipse cx="220" cy="384" rx="27" ry="20" transform="rotate(-30 220 384)"/>', )
 PAW_R = ('<ellipse cx="292" cy="384" rx="27" ry="20" transform="rotate(30 292 384)"/>', )
 # smoke puffs trailing off the tail tip: uneven ovals that shrink and fade
-PUFF_SHAPES = [(458, 334, 11, 7.5, -35, 0.9), (473, 311, 7.5, 5.5, -60, 0.6), (481, 292, 4.5, 3.5, -70, 0.35)]
+PUFF_SHAPES = [(468, 238, 9.5, 6.5, -75, 0.85), (472, 215, 6.5, 5, -82, 0.6), (474, 198, 4, 3.2, -88, 0.35)]
 PUFFS = ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" transform="rotate({r} {x} {y})"/>' for x, y, a, b, r, o in PUFF_SHAPES)
 PUFFS_FADE = ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" transform="rotate({r} {x} {y})" fill-opacity="{o}"/>' for x, y, a, b, r, o in PUFF_SHAPES)
 FLAME = "M256,306 C271,324 286,338 286,356 A30,30 0 0 1 226,356 C226,338 241,324 256,306 Z"
@@ -61,7 +67,7 @@ def star(cx, cy, r):
             f"Q{f(cx)},{f(cy)} {f(cx)},{f(cy-r)} Z")
 
 
-SPARKS = [(426, 132, 24), (84, 176, 15), (446, 226, 11)]
+SPARKS = [(426, 132, 24), (84, 176, 15), (66, 322, 11)]
 
 
 def ellipse_path(cx, cy, rx, ry):
@@ -70,11 +76,9 @@ def ellipse_path(cx, cy, rx, ry):
 
 
 def pupil_path(cx, cy):
-    """Pupil with the two catch-lights cut out (even-odd), used by one-colour art."""
-    px, py = cx + 2, cy + 7
-    return (ellipse_path(px, py, PUP_RX, PUP_RY) + " " +
-            ellipse_path(px - 10, py - 13, 10, 10) + " " +
-            ellipse_path(px + 11, py + 15, 5, 5))
+    """One-colour pupil: large solid pupil with one catch-light cut out (even-odd)."""
+    px, py = cx, cy + 3
+    return (ellipse_path(px, py, 34, 40) + " " + ellipse_path(px - 11, py - 13, 12, 12))
 
 
 MOUTH = "M244,284 Q256,295 268,284"
@@ -148,8 +152,8 @@ def mark_full(dark_bg=False, ids=True):
 
 
 def mark_mono(ink, ids=True, pfx="pj-mono"):
-    """One-colour mark: same silhouette, eyes, ember and paws cut out so the
-    background shows through (true knock-outs, works on any background)."""
+    """One-colour mark: same silhouette; eye whites, mouth and ember are cut out so the
+    background shows through (true knock-outs); the paws stay solid, set off by a thin gap."""
     s = [f'''<defs><mask id="{pfx}-m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
   <g fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"><path d="{TUFT_L}"/><path d="{TUFT_R}"/><path d="{BODY}"/>{PAW_L[0]}{PAW_R[0]}</g>
   <g fill="#fff">{PUFFS}</g>
@@ -158,9 +162,8 @@ def mark_mono(ink, ids=True, pfx="pj-mono"):
          "".join(f'<ellipse cx="{cx}" cy="{cy}" rx="{EYE_RX}" ry="{EYE_RY}"/>' for cx, cy in EYES) +
          f'''</g>
   <path d="{MOUTH}" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/>
-  <g fill="#000">{PAW_L[0]}{PAW_R[0]}</g>
-  <path d="{FLAME}" fill="#000" stroke="#fff" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
   <path d="{FLAME}" fill="#000"/>
+  <g fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke">{PAW_L[0]}{PAW_R[0]}</g>
 </mask></defs>''']
     s.append(f'<rect id="silhouette" x="0" y="0" width="512" height="512" fill="{ink}" mask="url(#{pfx}-m)"/>')
     s.append(f'<g id="pupils" fill="{ink}" fill-rule="evenodd">' +
@@ -356,41 +359,51 @@ open(f"{OUT}/pijar-token-icon.svg", "w").write(svg(512, 512, tok, "Pijar token a
 
 # 16 px small-size cut, drawn on the pixel grid
 PIX = [
-    ".L............L.",
-    ".LL..........LL.",
-    "..LLDDDDDDDDLL..",
-    "...DBBBBBBBBD...",
-    "..DBBBBBBBBBBD..",
-    ".DBBWWBBBBWWBBD.",
-    ".DBWPPWBBWPPWBD.",
-    ".DBWPGWBBWGPWBD.",
-    ".DBBWWBBBBWWBBD.",
-    ".DBBBBBUUBBBBBD.",
-    ".DBBBBUOOUBBBBD.",
-    ".DBBBUOGGOUBBBDD",
-    ".DBBVVOGGOVVBBBD",
-    "..DBBVVOOVVBBBD.",
-    "...DDBBBBBBBDD..",
-    ".....DDDDDDD....",
+    "..L........L....",
+    "..LL......LL....",
+    "...LDDDDDDL.....",
+    "..DBBBBBBBBD....",
+    ".DBBBBBBBBBBD...",
+    "DBBWWBBBBWWBBD..",
+    "DBWGPWBBWGPWBD..",
+    "DBWPPWBBWPPWBD..",
+    "DBBWWBBBBWWBBD.L",
+    "DBBBBBBBBBBBBD..",
+    "DBBBBUFFUBBBBD.D",
+    "DBBBUOGGOUBBBD.D",
+    "DBBVVOGGOVVBBBD.",
+    ".DBBVVOOVVBBDD..",
+    "..DDBBBBBBDD....",
+    "....DDDDDD......",
 ]
 PC = {"D": C["ink"], "B": C["body_top"], "L": C["tuft"], "W": C["moon"], "P": C["ink"],
-      "G": C["gold"], "O": C["ember"], "V": C["paw"], "U": "#8A4C9E"}
+      "G": C["gold"], "O": C["ember"], "F": C["ember"], "V": C["paw"], "U": "#8A4C9E"}
 
 
 def pixel_svg(colmap, title):
-    rects = []
+    """One path per colour; each horizontal run of same-colour pixels is one rectangle
+    sub-path, so there are no seams between pixels at any scale."""
+    runs = {}
     for y, row in enumerate(PIX):
         assert len(row) == 16, (y, row)
-        for x, ch in enumerate(row):
-            if ch in colmap and colmap[ch]:
-                rects.append(f'<rect x="{x}" y="{y}" width="1" height="1" fill="{colmap[ch]}"/>')
+        x = 0
+        while x < 16:
+            ch = row[x]
+            n = 1
+            while x + n < 16 and row[x + n] == ch:
+                n += 1
+            col = colmap.get(ch)
+            if col:
+                runs.setdefault(col, []).append(f"M{x},{y}h{n}v1h-{n}z")
+            x += n
+    paths = [f'<path fill="{col}" d="{"".join(d)}"/>' for col, d in runs.items()]
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" '
-            f'width="16" height="16" shape-rendering="crispEdges">\n<title>{title}</title>\n' + "\n".join(rects) + "\n</svg>\n")
+            f'width="16" height="16" shape-rendering="crispEdges">\n<title>{title}</title>\n' + "\n".join(paths) + "\n</svg>\n")
 
 
 open(f"{OUT}/pijar-mark-16px-cut.svg", "w").write(pixel_svg(PC, "Pijar mark, 16 px small-size cut (pixel grid)"))
-# one colour: eye whites become ink, pupils and glints are cut out (solid eye holes); the ember is cut out
-mono_pc = {k: (C["ink"] if k in "DBLWVU" else None) for k in PC}
+# one colour: eye whites become ink, pupils and glints are cut out (solid eye holes); the flame (tip and core) is cut out, paws stay ink
+mono_pc = {k: (C["ink"] if k in "DBLWVUO" else None) for k in PC}
 open(f"{OUT}/pijar-mark-16px-cut-single-color.svg", "w").write(pixel_svg(mono_pc, "Pijar mark, 16 px cut, single colour"))
 print("ok", OUT, "wordmark width", round(WM_W), "ticker width", round(TK_W))
 rev_pc = dict(PC); rev_pc["D"] = C["rim"]
@@ -424,15 +437,15 @@ for i, (name, v, bg) in enumerate(rows):
     src_layers.append(layer(f"Primary lockup, {name}", scoped(lockup_body(v), "l-" + name), f"translate(700,{y}) scale(0.9)"))
 src_layers.append(layer("Application, token and app icon", scoped(tok, "tok"), f"translate({SRC_W-560},60) scale(0.9)"))
 pix = open(f"{OUT}/pijar-mark-16px-cut.svg").read()
-pix_body = pix[pix.index("<rect"):pix.rindex("</svg>")]
+pix_body = pix[pix.index("<path"):pix.rindex("</svg>")]
 pix_rev = open(f"{OUT}/pijar-mark-16px-cut-reversed.svg").read()
-pix_rev_body = pix_rev[pix_rev.index("<rect"):pix_rev.rindex("</svg>")]
+pix_rev_body = pix_rev[pix_rev.index("<path"):pix_rev.rindex("</svg>")]
 src_layers.append(layer("Small-size cut 16 px, full colour", f'<g shape-rendering="crispEdges">{pix_body}</g>', f"translate({SRC_W-460},640) scale(12)"))
 src_layers.append(layer("Small-size cut 16 px, reversed", f'<g shape-rendering="crispEdges">{pix_rev_body}</g>', f"translate({SRC_W-460},1250) scale(12)"))
 pix_m = open(f"{OUT}/pijar-mark-16px-cut-single-color.svg").read()
-src_layers.append(layer("Small-size cut 16 px, single colour", f'<g shape-rendering="crispEdges">{pix_m[pix_m.index("<rect"):pix_m.rindex("</svg>")]}</g>', f"translate({SRC_W-240},640) scale(12)"))
+src_layers.append(layer("Small-size cut 16 px, single colour", f'<g shape-rendering="crispEdges">{pix_m[pix_m.index("<path"):pix_m.rindex("</svg>")]}</g>', f"translate({SRC_W-240},640) scale(12)"))
 pix_w = open(f"{OUT}/pijar-mark-16px-cut-single-color-white.svg").read()
-src_layers.append(layer("Small-size cut 16 px, single colour white", f'<g shape-rendering="crispEdges">{pix_w[pix_w.index("<rect"):pix_w.rindex("</svg>")]}</g>', f"translate({SRC_W-240},1250) scale(12)"))
+src_layers.append(layer("Small-size cut 16 px, single colour white", f'<g shape-rendering="crispEdges">{pix_w[pix_w.index("<path"):pix_w.rindex("</svg>")]}</g>', f"translate({SRC_W-240},1250) scale(12)"))
 source = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
           f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
           f'viewBox="0 0 {SRC_W} {SRC_H}" width="{SRC_W}" height="{SRC_H}">\n'

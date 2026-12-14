@@ -62,7 +62,7 @@ sheet = Image.new("RGBA", (W, H), "#ECEAF5")
 d = ImageDraw.Draw(sheet)
 text(d, (40, 30), "Pijar logo system: comparison sheet at the acceptance sizes", 30, True)
 text(d, (40, 74), "Every small item below is placed at actual pixel size (no scaling). View this image at 100%. "
-     "Zoom boxes repeat the same pixels 8x.", 17, fill="#4A4470")
+     "Zoom boxes repeat the same pixels: 8x for the 16 px marks, 3x for the 160 px lockup.", 17, fill="#4A4470")
 panels = [("LIGHT BACKGROUND  #FFFFFF", "#FFFFFF", INK, "full-color", "single-color", "", "-single-color"),
           ("DARK BACKGROUND  #0E0C2B", NIGHT, MOON, "reversed", "single-color-white", "-reversed", "-single-color-white")]
 PW = 760
@@ -83,12 +83,12 @@ for i, (title, bg, fg, v_full, v_one, cut_full, cut_one) in enumerate(panels):
     lk = img(f"{SVG}/pijar-lockup-{v_full}.svg", 320)
     text(d, (x0 + 30, y0 + 492), "Same lockup at 320 px wide (actual pixels)", 16, False, fg)
     sheet.alpha_composite(lk, (x0 + 30, y0 + 522))
-    # mark at 16 px: master, 16 px cut, one colour
+    # mark at 16 px: the 16 px files first, the shrunk master last for comparison only
     yy = y0 + 680
     text(d, (x0 + 30, yy), "Standalone mark at 16 px (actual size) and 8x zoom of the same pixels", 18, True, fg)
-    items = [("master mark", img(f"{SVG}/pijar-mark-{v_full}.svg", 16)),
-             ("16 px cut (use this <24 px)", pix(f"{SVG}/pijar-mark-16px-cut{cut_full}.svg", 16)),
-             ("16 px cut, one colour", pix(f"{SVG}/pijar-mark-16px-cut{cut_one}.svg", 16))]
+    items = [("standalone mark, 16 px file", pix(f"{SVG}/pijar-mark-16px-cut{cut_full}.svg", 16)),
+             ("16 px file, one colour", pix(f"{SVG}/pijar-mark-16px-cut{cut_one}.svg", 16)),
+             ("comparison only: master art\nshrunk to 16 px (not for use)", img(f"{SVG}/pijar-mark-{v_full}.svg", 16))]
     for j, (lab, im) in enumerate(items):
         cx = x0 + 30 + j * 240
         sheet.alpha_composite(im, (cx, yy + 44))
@@ -110,7 +110,7 @@ for i, (title, bg, fg, v_full, v_one, cut_full, cut_one) in enumerate(panels):
     sheet.alpha_composite(m, (cx + 20, yy + 40 + 64))
     text(d, (cx + 20, yy + 178), "64, one colour", 14, False, fg)
     tok = img(f"{SVG}/pijar-token-icon.svg", 48)
-    text(d, (x0 + 30, y0 + 1185), "Token / app icon disc at 48 and 32 px", 18, True, fg)
+    text(d, (x0 + 30, y0 + 1185), "Token / app icon disc at 48, 32 and 16 px", 18, True, fg)
     sheet.alpha_composite(tok, (x0 + 30, y0 + 1225))
     sheet.alpha_composite(img(f"{SVG}/pijar-token-icon.svg", 32), (x0 + 100, y0 + 1241))
     sheet.alpha_composite(img(f"{SVG}/pijar-token-icon.svg", 16), (x0 + 156, y0 + 1257))
@@ -211,5 +211,13 @@ for k, n in enumerate(notes):
 text(d, (60, H - 50), "Logo artwork and lettering: original, drawn in code for this brief; no fonts or stock elements. "
      "Captions on this page: DejaVu Sans (free licence).", 15, fill="#77729A")
 u.convert("RGB").save(f"{OUT}/sheets/pijar-usage-note.png")
-u.convert("RGB").save(f"{OUT}/sheets/pijar-usage-note.pdf", resolution=W / 8.27, quality=95)
+# one-page PDF, A4 width, the page image embedded losslessly (cairo, Flate) rather than as JPEG
+import cairo
+pw = 595.28
+pdf = cairo.PDFSurface(f"{OUT}/sheets/pijar-usage-note.pdf", pw, pw * H / W)
+ctx = cairo.Context(pdf)
+ctx.scale(pw / W, pw / W)
+ctx.set_source_surface(cairo.ImageSurface.create_from_png(f"{OUT}/sheets/pijar-usage-note.png"), 0, 0)
+ctx.paint()
+pdf.finish()
 print("export ok")
