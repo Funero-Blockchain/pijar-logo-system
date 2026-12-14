@@ -16,15 +16,15 @@ os.makedirs(OUT, exist_ok=True)
 # ---------------------------------------------------------------- palette
 C = {
     "ink": "#17123F",        # Night Ink: outline, wordmark, one-colour ink
-    "body_top": "#5B46CC",   # Spirit Indigo (light)
-    "body_bot": "#271C72",   # Spirit Indigo (deep)
+    "body_top": "#4A38B0",   # Spirit Indigo (light)
+    "body_bot": "#1E1660",   # Spirit Indigo (deep)
     "paw": "#6E5AE0",        # Paw Violet
     "rim": "#B3A3FF",        # Lilac Rim (outline on dark backgrounds)
     "tuft": "#7C66EE",       # Wisp Violet
     "ember": "#FF7A2F",      # Ember Orange
     "gold": "#FFC85A",       # Ember Gold
     "core": "#FFF3C4",       # Ember Core
-    "moon": "#F6F3FF",       # Moon White (eyes, type on dark)
+    "moon": "#F6F3FF",       # Spirit White (eyes, type on dark)
     "night": "#0E0C2B",      # Night Sky (token / app icon background)
     "dusk": "#2A1F6E",       # Dusk (token icon rim)
 }
@@ -39,10 +39,11 @@ BODY = ("M256,98 C348,98 404,160 404,244 C404,300 394,338 374,364 "
         "C400,380 428,374 440,352 C446,404 402,442 336,442 "
         "C292,442 196,436 152,406 C120,384 108,320 108,244 "
         "C108,160 164,98 256,98 Z")
-TUFT_L = "M198,128 C180,106 156,96 144,74 C132,52 148,30 170,36 C188,41 190,62 174,68 C172,56 160,58 164,70 C174,90 206,98 238,108 Z"
-TUFT_R = "M314,128 C332,106 356,96 368,74 C380,52 364,30 342,36 C324,41 322,62 338,68 C340,56 352,58 348,70 C338,90 306,98 274,108 Z"
+TUFT_L = "M204,126 C186,108 182,90 190,74 C198,58 186,44 172,36 C200,38 214,58 208,78 C204,92 216,102 240,108 Z"
+TUFT_R = "M308,126 C326,108 330,90 322,74 C314,58 326,44 340,36 C312,38 298,58 304,78 C308,92 296,102 272,108 Z"
 PAW_L = ('<ellipse cx="220" cy="384" rx="27" ry="20" transform="rotate(-30 220 384)"/>', )
 PAW_R = ('<ellipse cx="292" cy="384" rx="27" ry="20" transform="rotate(30 292 384)"/>', )
+PUFFS = '<circle cx="462" cy="326" r="11"/><circle cx="476" cy="296" r="6.5"/>'
 FLAME = "M256,306 C271,324 286,338 286,356 A30,30 0 0 1 226,356 C226,338 241,324 256,306 Z"
 FLAME_CORE = "M256,334 C264,343 271,351 271,362 A15,15 0 0 1 241,362 C241,351 248,343 256,334 Z"
 EYES = [(208, 238), (304, 238)]
@@ -103,10 +104,12 @@ def mark_full(dark_bg=False, ids=True):
 </defs>''')
     # 1. one continuous outline around the whole silhouette (drawn first, fills cover the inside)
     s.append(f'<g id="outline" fill="{outline}" stroke="{outline}" stroke-width="20" stroke-linejoin="round">'
-             f'<path d="{TUFT_L}"/><path d="{TUFT_R}"/><path d="{BODY}"/>{PAW_L[0]}{PAW_R[0]}</g>')
+             f'<path d="{TUFT_L}"/><path d="{TUFT_R}"/><path d="{BODY}"/>{PAW_L[0]}{PAW_R[0]}</g>'
+             f'<g id="puff-outline" fill="{outline}" stroke="{outline}" stroke-width="14">{PUFFS}</g>')
     # 2. fills
     s.append(f'<g id="wisps" fill="url(#{p}tuft)"><path d="{TUFT_L}"/><path d="{TUFT_R}"/></g>')
     s.append(f'<path id="body" d="{BODY}" fill="url(#{p}body)"/>')
+    s.append(f'<g id="puffs" fill="{C["tuft"]}">{PUFFS}</g>')
     s.append(f'<g id="glow" clip-path="url(#{p}clip)">'
              f'<rect x="60" y="150" width="400" height="320" fill="url(#{p}under)"/>'
              f'<path d="M150,150 C176,124 214,112 256,112" fill="none" stroke="{C["rim"]}" stroke-opacity="0.55" stroke-width="10" stroke-linecap="round"/></g>')
@@ -117,8 +120,8 @@ def mark_full(dark_bg=False, ids=True):
         face.append(f'<ellipse cx="{cx+2}" cy="{cy+7}" rx="{PUP_RX}" ry="{PUP_RY}" fill="{C["ink"]}"/>')
         face.append(f'<circle cx="{cx-8}" cy="{cy-6}" r="10" fill="#FFFFFF"/>')
         face.append(f'<circle cx="{cx+13}" cy="{cy+22}" r="5.5" fill="{C["gold"]}"/>')
-    face.append(f'<ellipse cx="160" cy="290" rx="19" ry="11" fill="{C["ember"]}" fill-opacity="0.5"/>')
-    face.append(f'<ellipse cx="352" cy="290" rx="19" ry="11" fill="{C["ember"]}" fill-opacity="0.5"/>')
+    face.append(f'<ellipse cx="160" cy="290" rx="19" ry="11" fill="#FF8C7A" fill-opacity="0.55"/>')
+    face.append(f'<ellipse cx="352" cy="290" rx="19" ry="11" fill="#FF8C7A" fill-opacity="0.55"/>')
     face.append(f'<path d="{MOUTH}" fill="none" stroke="{C["ink"]}" stroke-width="8" stroke-linecap="round"/>')
     face.append('</g>')
     s.extend(face)
@@ -133,19 +136,19 @@ def mark_full(dark_bg=False, ids=True):
 
 
 def mark_mono(ink, ids=True, pfx="pj-mono"):
-    """One-colour mark: same silhouette, eyes, ember and the top edge of the paws cut out so the
+    """One-colour mark: same silhouette, eyes, ember and paws cut out so the
     background shows through (true knock-outs, works on any background)."""
     s = [f'''<defs><mask id="{pfx}-m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
   <g fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"><path d="{TUFT_L}"/><path d="{TUFT_R}"/><path d="{BODY}"/>{PAW_L[0]}{PAW_R[0]}</g>
+  <g fill="#fff" stroke="#fff" stroke-width="14">{PUFFS}</g>
   <path d="M150,150 C176,124 214,112 256,112" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round"/>
   <g fill="#000">''' +
          "".join(f'<ellipse cx="{cx}" cy="{cy}" rx="{EYE_RX}" ry="{EYE_RY}"/>' for cx, cy in EYES) +
          f'''</g>
   <path d="{MOUTH}" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/>
-  <path d="{FLAME}" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round"/>
-  <clipPath id="{pfx}-up"><rect x="0" y="0" width="512" height="374"/></clipPath>
-  <g fill="#000" stroke="#000" stroke-width="16" clip-path="url(#{pfx}-up)">{PAW_L[0]}{PAW_R[0]}</g>
-  <g fill="#fff">{PAW_L[0]}{PAW_R[0]}</g>
+  <g fill="#000">{PAW_L[0]}{PAW_R[0]}</g>
+  <path d="{FLAME}" fill="#000" stroke="#fff" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="{FLAME}" fill="#000"/>
 </mask></defs>''']
     s.append(f'<rect id="silhouette" x="0" y="0" width="512" height="512" fill="{ink}" mask="url(#{pfx}-m)"/>')
     s.append(f'<g id="pupils" fill="{ink}" fill-rule="evenodd">' +
@@ -256,7 +259,7 @@ LK_H = 512
 MARK_S = 1.0                 # mark drawn at 512
 WM_S = 1.38                  # wordmark scale
 WM_X, WM_Y = 548, 118        # wordmark origin (cap top)
-TK_S = 0.34
+TK_S = 0.42
 PILL_PAD_X, PILL_H = 26, 140 * TK_S + 30
 PILL_W = TK_W * TK_S + 2 * PILL_PAD_X
 PILL_X, PILL_Y = WM_X + WM_W * WM_S - PILL_W, WM_Y + 140 * WM_S + 26
@@ -328,7 +331,7 @@ for name, (v, desc) in VARIANTS.items():
 # token / app icon application: mark on a Night Sky disc
 tok = (f'<defs><radialGradient id="pj-sky" cx="256" cy="200" r="300" gradientUnits="userSpaceOnUse">'
        f'<stop offset="0" stop-color="{C["dusk"]}"/><stop offset="1" stop-color="{C["night"]}"/></radialGradient></defs>'
-       f'<circle cx="256" cy="256" r="256" fill="url(#pj-sky)"/>'
+       f'<circle cx="256" cy="256" r="256" fill="url(#pj-sky)"/><circle cx="256" cy="256" r="249" fill="none" stroke="{C["rim"]}" stroke-width="14"/>'
        f'<g transform="translate(256,262) scale(0.86) translate(-256,-256)">{mark_full(True)}</g>')
 open(f"{OUT}/pijar-token-icon.svg", "w").write(svg(512, 512, tok, "Pijar token and app icon (application of the reversed mark)"))
 
@@ -406,6 +409,10 @@ pix_rev = open(f"{OUT}/pijar-mark-16px-cut-reversed.svg").read()
 pix_rev_body = pix_rev[pix_rev.index("<rect"):pix_rev.rindex("</svg>")]
 src_layers.append(layer("Small-size cut 16 px, full colour", f'<g shape-rendering="crispEdges">{pix_body}</g>', f"translate({SRC_W-480},700) scale(20)"))
 src_layers.append(layer("Small-size cut 16 px, reversed", f'<g shape-rendering="crispEdges">{pix_rev_body}</g>', f"translate({SRC_W-480},1320) scale(20)"))
+pix_m = open(f"{OUT}/pijar-mark-16px-cut-single-color.svg").read()
+src_layers.append(layer("Small-size cut 16 px, single colour", f'<g shape-rendering="crispEdges">{pix_m[pix_m.index("<rect"):pix_m.rindex("</svg>")]}</g>', f"translate({SRC_W-700},860) scale(8)"))
+pix_w = open(f"{OUT}/pijar-mark-16px-cut-single-color-white.svg").read()
+src_layers.append(layer("Small-size cut 16 px, single colour white", f'<g shape-rendering="crispEdges">{pix_w[pix_w.index("<rect"):pix_w.rindex("</svg>")]}</g>', f"translate({SRC_W-300},1700) scale(10)"))
 source = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
           f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
           f'viewBox="0 0 {SRC_W} {SRC_H}" width="{SRC_W}" height="{SRC_H}">\n'

@@ -14,7 +14,7 @@ Primary lockup and standalone mark for **Pijar**, a night-spirit memecoin mascot
 
 ## Rationale
 - **Name.** *Pijar* is Indonesian for glowing or incandescent (as in *lampu pijar*). The whole system grows from that one idea: a small spirit of the night that keeps a warm ember alight.
-- **Family fit, original drawing.** Petang and Blanjet are round night spirits with wispy tendrils and glowing details on a deep night sky. Pijar keeps that family logic (night-spirit body, curled smoke wisps, wide glowing eyes, sparkles, deep blue and purple) but has its own silhouette: a round head that trails into a single sideways wisp tail, two smoke curls on top, and the ember held in its paws rather than glowing eyes. It is a spirit creature, not a person.
+- **Family fit, original drawing.** Petang and Blanjet are round night spirits with wispy tendrils and glowing details on a deep night sky. Pijar keeps that family logic (night-spirit body, wavy smoke wisps, wide glowing eyes, sparkles, deep blue and purple) but has its own silhouette: a round head that trails into a single sideways wisp tail, two wavy smoke wisps on top and a trail of small smoke puffs, and the ember held in its paws rather than glowing eyes. It is a spirit creature, not a person.
 - **For memecoin traders on GIWA Sepolia.** Traders mostly meet a token as a tiny round icon in a wallet, a DEX list or a chat. So the mark is face-forward with oversized eyes and one warm accent (the ember) that pops against the indigo body; it stays recognisable at 16 px through a dedicated pixel-grid cut, and a ready token disc is included. The gold PJR pill makes the ticker easy to spot in lists and screenshots.
 - **For the Numen testnet community.** A friendly mascot gives the community something to share in avatars, stickers and posts; the white and single-colour versions work on any banner or one-ink print.
 - **Soft warm glow on a deep blue and purple palette.** The ember lights the body from below (a warm radial underlight), and the same ember sits on the *i* of the wordmark, tying the type to the mascot.
@@ -24,7 +24,7 @@ Primary lockup and standalone mark for **Pijar**, a night-spirit memecoin mascot
 - Light backgrounds: full colour or single colour. Dark backgrounds: reversed or single colour white. Busy photos: token disc or white.
 - Clear space: x = one quarter of the mark height on every side.
 - Minimum size: lockup 160 px wide on screen (30 mm print); master mark from 24 px; use the 16 px cut from 16 to 23 px; print mark 8 mm.
-- Colour values: Night Ink #17123F, Spirit Indigo #5B46CC to #271C72, Wisp Violet #7C66EE, Paw Violet #6E5AE0, Lilac Rim #B3A3FF, Ember Orange #FF7A2F, Ember Gold #FFC85A, Ember Core #FFF3C4, Moon White #F6F3FF, Night Sky #0E0C2B.
+- Colour values: Night Ink #17123F, Spirit Indigo #4A38B0 to #1E1660, Wisp Violet #7C66EE, Paw Violet #6E5AE0, Lilac Rim #B3A3FF, Ember Orange #FF7A2F, Ember Gold #FFC85A, Ember Core #FFF3C4, Spirit White #F6F3FF, Night Sky #0E0C2B, Ember Blush #FF8C7A (cheeks, 55% opacity).
 - Full detail: [usage note](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.png).
 
 ## Licence and third-party disclosure

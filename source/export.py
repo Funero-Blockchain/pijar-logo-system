@@ -137,12 +137,12 @@ for k, (lab, v, bg) in enumerate(cells):
 # 2. colours
 y = 720
 text(d, (60, y), "2  Colour values", 26, True)
-cols = [("Night Ink", "#17123F", "outline, wordmark, one-colour ink"), ("Spirit Indigo light", "#5B46CC", "body gradient top"),
-        ("Spirit Indigo deep", "#271C72", "body gradient bottom"), ("Wisp Violet", "#7C66EE", "wisps, small-cut accents"),
+cols = [("Night Ink", "#17123F", "outline, wordmark, one-colour ink"), ("Spirit Indigo light", "#4A38B0", "body gradient top"),
+        ("Spirit Indigo deep", "#1E1660", "body gradient bottom"), ("Wisp Violet", "#7C66EE", "wisps, small-cut accents"),
         ("Paw Violet", "#6E5AE0", "paws"), ("Lilac Rim", "#B3A3FF", "outline on dark, highlights"),
         ("Ember Orange", "#FF7A2F", "ember, glow, i-dot base"), ("Ember Gold", "#FFC85A", "ember top, ticker pill, sparkles"),
-        ("Ember Core", "#FFF3C4", "flame core"), ("Moon White", "#F6F3FF", "eyes, wordmark on dark"),
-        ("Night Sky", "#0E0C2B", "dark backgrounds, token disc")]
+        ("Ember Core", "#FFF3C4", "flame core"), ("Spirit White", "#F6F3FF", "eyes, wordmark on dark"),
+        ("Night Sky", "#0E0C2B", "dark backgrounds, token disc"), ("Ember Blush", "#FF8C7A", "cheeks, at 55% opacity")]
 for k, (n, hx, use) in enumerate(cols):
     cx, cy = 60 + (k % 2) * 750, y + 50 + (k // 2) * 62
     r, g, b = (int(hx[i:i + 2], 16) for i in (1, 3, 5))
