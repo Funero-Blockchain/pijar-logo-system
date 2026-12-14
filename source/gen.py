@@ -46,8 +46,8 @@ BODY = ("M256,98 C348,98 404,160 404,244 C404,294 400,326 390,350 "
         "C380,440 340,446 300,446 C240,446 182,432 152,408 "
         "C120,382 108,320 108,244 "
         "C108,160 164,98 256,98 Z")
-TUFT_L = "M204,126 C186,108 182,90 190,74 C198,58 186,44 172,36 C200,38 214,58 208,78 C204,92 216,102 240,108 Z"
-TUFT_R = "M308,126 C326,108 330,90 322,74 C314,58 326,44 340,36 C312,38 298,58 304,78 C308,92 296,102 272,108 Z"
+TUFT_L = "M200,128 C178,110 168,90 178,72 C188,56 180,44 168,34 C204,34 224,58 216,80 C212,94 222,102 246,110 Z"
+TUFT_R = "M312,128 C334,110 344,90 334,72 C324,56 332,44 344,34 C308,34 288,58 296,80 C300,94 290,102 266,110 Z"
 PAW_L = ('<ellipse cx="220" cy="384" rx="27" ry="20" transform="rotate(-30 220 384)"/>', )
 PAW_R = ('<ellipse cx="292" cy="384" rx="27" ry="20" transform="rotate(30 292 384)"/>', )
 # smoke puffs trailing off the tail tip: uneven ovals that shrink and fade
@@ -77,8 +77,8 @@ def ellipse_path(cx, cy, rx, ry):
 
 def pupil_path(cx, cy):
     """One-colour pupil: large solid pupil with one catch-light cut out (even-odd)."""
-    px, py = cx, cy + 3
-    return (ellipse_path(px, py, 34, 40) + " " + ellipse_path(px - 11, py - 13, 12, 12))
+    px, py = cx + 1, cy + 11
+    return (ellipse_path(px, py, 27, 31) + " " + ellipse_path(px - 9, py - 11, 9, 9))
 
 
 MOUTH = "M244,284 Q256,295 268,284"
@@ -168,7 +168,6 @@ def mark_mono(ink, ids=True, pfx="pj-mono"):
     s.append(f'<rect id="silhouette" x="0" y="0" width="512" height="512" fill="{ink}" mask="url(#{pfx}-m)"/>')
     s.append(f'<g id="pupils" fill="{ink}" fill-rule="evenodd">' +
              "".join(f'<path d="{pupil_path(cx, cy)}"/>' for cx, cy in EYES) + '</g>')
-    s.append(f'<path id="ember-core" d="{FLAME_CORE}" fill="{ink}"/>')
     s.append(f'<g id="sparkles" fill="{ink}">' + "".join(f'<path d="{star(*sp)}"/>' for sp in SPARKS) + '</g>')
     return "\n".join(s)
 
@@ -369,7 +368,7 @@ PIX = [
     "DBWPPWBBWPPWBD..",
     "DBBWWBBBBWWBBD.L",
     "DBBBBBBBBBBBBD..",
-    "DBBBBUFFUBBBBD.D",
+    "DBBBBUOOUBBBBD.D",
     "DBBBUOGGOUBBBD.D",
     "DBBVVOGGOVVBBBD.",
     ".DBBVVOOVVBBDD..",
@@ -377,7 +376,7 @@ PIX = [
     "....DDDDDD......",
 ]
 PC = {"D": C["ink"], "B": C["body_top"], "L": C["tuft"], "W": C["moon"], "P": C["ink"],
-      "G": C["gold"], "O": C["ember"], "F": C["ember"], "V": C["paw"], "U": "#8A4C9E"}
+      "G": C["gold"], "O": C["ember"], "V": C["paw"], "U": "#8A4C9E"}
 
 
 def pixel_svg(colmap, title):
@@ -402,7 +401,7 @@ def pixel_svg(colmap, title):
 
 
 open(f"{OUT}/pijar-mark-16px-cut.svg", "w").write(pixel_svg(PC, "Pijar mark, 16 px small-size cut (pixel grid)"))
-# one colour: eye whites become ink, pupils and glints are cut out (solid eye holes); the flame (tip and core) is cut out, paws stay ink
+# one colour: eye whites become ink, pupils and glints are cut out (solid eye holes); the 2x2 flame core is cut out, paws stay ink
 mono_pc = {k: (C["ink"] if k in "DBLWVUO" else None) for k in PC}
 open(f"{OUT}/pijar-mark-16px-cut-single-color.svg", "w").write(pixel_svg(mono_pc, "Pijar mark, 16 px cut, single colour"))
 print("ok", OUT, "wordmark width", round(WM_W), "ticker width", round(TK_W))

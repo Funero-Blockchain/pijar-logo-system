@@ -88,7 +88,7 @@ for i, (title, bg, fg, v_full, v_one, cut_full, cut_one) in enumerate(panels):
     text(d, (x0 + 30, yy), "Standalone mark at 16 px (actual size) and 8x zoom of the same pixels", 18, True, fg)
     items = [("standalone mark, 16 px file", pix(f"{SVG}/pijar-mark-16px-cut{cut_full}.svg", 16)),
              ("16 px file, one colour", pix(f"{SVG}/pijar-mark-16px-cut{cut_one}.svg", 16)),
-             ("comparison only: master art\nshrunk to 16 px (not for use)", img(f"{SVG}/pijar-mark-{v_full}.svg", 16))]
+             ("reference: master art at 16 px\nblurs, so use the 16 px file", img(f"{SVG}/pijar-mark-{v_full}.svg", 16))]
     for j, (lab, im) in enumerate(items):
         cx = x0 + 30 + j * 240
         sheet.alpha_composite(im, (cx, yy + 44))

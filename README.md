@@ -39,7 +39,7 @@ No third-party typeface, icon or stock element is in the logo; see [LICENSE.txt]
 ## File manifest
 | File | Purpose |
 |---|---|
-| [`sheets/pijar-comparison-sheet.png`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-comparison-sheet.png) | Evidence: primary lockup at 160 px wide and standalone mark at 16 px (actual pixels, plus 8x zoom), on light and dark backgrounds; also 24-128 px and the token disc |
+| [`sheets/pijar-comparison-sheet.png`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-comparison-sheet.png) | Evidence: primary lockup at 160 px wide (actual pixels, plus a 3x zoom) and standalone mark at 16 px (actual pixels, plus an 8x zoom), on light and dark backgrounds; also 24-128 px and the token disc |
 | [`sheets/pijar-usage-note.png`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.png) | One-page usage note: variants, colour values (HEX and RGB), clear space, minimum practical size, backgrounds and misuse |
 | [`sheets/pijar-usage-note.pdf`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.pdf) | The same one-page usage note as a PDF |
 | [`svg/pijar-logo-source.svg`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/svg/pijar-logo-source.svg) | Editable vector master: every variant as a named layer (Inkscape/Illustrator/Figma open it); no fonts, no linked files |
