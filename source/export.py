@@ -118,7 +118,7 @@ for i, (title, bg, fg, v_full, v_one, cut_full, cut_one) in enumerate(panels):
 sheet.convert("RGB").save(f"{OUT}/sheets/pijar-comparison-sheet.png")
 
 # ------------------------------------------------------------ usage note (one page)
-W, H = 1600, 2360
+W, H = 1600, 2540
 u = Image.new("RGBA", (W, H), "#FFFFFF")
 d = ImageDraw.Draw(u)
 text(d, (60, 44), "Pijar logo system: usage note", 40, True)
@@ -146,7 +146,9 @@ cols = [("Night Ink", "#17123F", "outline, wordmark, one-colour ink"), ("Spirit 
         ("Paw Violet", "#6E5AE0", "paws"), ("Lilac Rim", "#B3A3FF", "outline on dark, highlights"),
         ("Ember Orange", "#FF7A2F", "ember, glow, i-dot base"), ("Ember Gold", "#FFC85A", "ember top, ticker pill, sparkles"),
         ("Ember Core", "#FFF3C4", "flame core"), ("Spirit White", "#F6F3FF", "eyes, wordmark on dark"),
-        ("Night Sky", "#0E0C2B", "dark backgrounds, token disc"), ("Cheek Blush", "#FF96B4", "cheeks, at 45% opacity")]
+        ("Night Sky", "#0E0C2B", "dark backgrounds, token disc"), ("Cheek Blush", "#FF96B4", "cheeks, at 45% opacity"), ("Pupil Glow", "#8C2F4E", "middle of the ember-lit pupil gradient"),
+        ("Ember Haze", "#8A4C9E", "glow pixels in the 16 px cut"), ("Dusk", "#2A1F6E", "token disc centre"),
+        ("White", "#FFFFFF", "eye catch-lights, single colour white")]
 for k, (n, hx, use) in enumerate(cols):
     cx, cy = 60 + (k % 2) * 750, y + 50 + (k // 2) * 62
     r, g, b = (int(hx[i:i + 2], 16) for i in (1, 3, 5))
@@ -155,7 +157,7 @@ for k, (n, hx, use) in enumerate(cols):
     text(d, (cx + 68, cy + 26), use, 15, fill="#4A4470")
 
 # 3. clear space
-y = 1150
+y = 1274
 text(d, (60, y), "3  Clear space", 26, True)
 text(d, (60, y + 42), "x = one quarter of the mark height. Keep x clear on every side of the lockup and of the mark "
      "(sparkles sit inside the artwork box).", 18, fill="#4A4470")
@@ -184,9 +186,10 @@ u.alpha_composite(mk, (mx, my))
 text(d, (mx - xm, my + 220 + xm + 8), "mark: x = 1/4 of 220 = 55 px", 15, fill="#4A4470")
 
 # 4. minimum size
-y = 1730
+y = 1854
 text(d, (60, y), "4  Minimum practical size", 26, True)
 rows = [("Primary lockup, screen", "160 px wide (tested, see comparison sheet); below that use the mark"),
+        ("PJR ticker pill", "reads fully from about 240 px lockup width; smaller, it is a colour cue"),
         ("Primary lockup, print", "30 mm wide"),
         ("Mark, master artwork", "24 px and up (app icon, avatar, token list)"),
         ("Mark, 16 to 23 px", "use the 16 px cut (pixel grid) files: favicon, tab, tiny token rows"),
@@ -196,17 +199,17 @@ for k, (a, b) in enumerate(rows):
     text(d, (420, y + 48 + k * 36), b, 18)
 
 # 5. do / don't
-y = 1975
+y = 2160
 text(d, (60, y), "5  Backgrounds and misuse", 26, True)
 notes = ["Light or white backgrounds: full colour or single colour. Dark backgrounds: reversed or single colour white.",
          "Busy photos or mid-tones: use the token / app icon disc, or single colour white on a dark overlay.",
          "Do not stretch, rotate, re-letter, recolour outside this palette, add drop shadows, or move the ember out of the paws.",
          "The mark is complete when static; motion is optional and never needed to read it.",
-         "Files: SVG for all digital use; transparent PNG at 512, 1024 and 2048 px; favicon.ico from the 16 px cut."]
+         "Files: SVG for all digital use; transparent PNG at 512, 1024 and 2048 px; favicon.ico (16 px cut at 16 px, master mark at 32 and 48 px)."]
 for k, n in enumerate(notes):
     text(d, (60, y + 48 + k * 34), "-  " + n, 18)
 text(d, (60, H - 50), "Logo artwork and lettering: original, drawn in code for this brief; no fonts or stock elements. "
      "Captions on this page: DejaVu Sans (free licence).", 15, fill="#77729A")
 u.convert("RGB").save(f"{OUT}/sheets/pijar-usage-note.png")
-u.convert("RGB").save(f"{OUT}/sheets/pijar-usage-note.pdf", resolution=150.0)
+u.convert("RGB").save(f"{OUT}/sheets/pijar-usage-note.pdf", resolution=W / 8.27, quality=95)
 print("export ok")

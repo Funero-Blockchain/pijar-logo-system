@@ -89,11 +89,16 @@ def mark_full(dark_bg=False, ids=True):
     <stop offset="0" stop-color="{C['body_top']}"/><stop offset="1" stop-color="{C['body_bot']}"/>
   </linearGradient>
   <radialGradient id="{p}under" cx="256" cy="352" r="170" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="{C['ember']}" stop-opacity="0.85"/>
+    <stop offset="0" stop-color="{C['ember']}" stop-opacity="0.95"/>
     <stop offset="0.45" stop-color="{C['ember']}" stop-opacity="0.28"/>
     <stop offset="1" stop-color="{C['ember']}" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="{p}halo" cx="256" cy="352" r="64" gradientUnits="userSpaceOnUse">
+  <radialGradient id="{p}pupil" cx="0.5" cy="1" r="0.75" fx="0.5" fy="0.95">
+    <stop offset="0" stop-color="{C['ember']}"/>
+    <stop offset="0.45" stop-color="#8C2F4E"/>
+    <stop offset="1" stop-color="{C['ink']}"/>
+  </radialGradient>
+  <radialGradient id="{p}halo" cx="256" cy="352" r="78" gradientUnits="userSpaceOnUse">
     <stop offset="0" stop-color="{C['gold']}" stop-opacity="0.95"/>
     <stop offset="1" stop-color="{C['gold']}" stop-opacity="0"/>
   </radialGradient>
@@ -106,7 +111,7 @@ def mark_full(dark_bg=False, ids=True):
   <clipPath id="{p}clip"><path d="{BODY}"/></clipPath>
 </defs>''')
     # 1. one continuous outline around the whole silhouette (drawn first, fills cover the inside)
-    s.append(f'<g id="outline" fill="{outline}" stroke="{outline}" stroke-width="20" stroke-linejoin="round">'
+    s.append(f'<g id="outline" fill="{outline}" stroke="{outline}" stroke-width="{26 if dark_bg else 20}" stroke-linejoin="round">'
              f'<path d="{TUFT_L}"/><path d="{TUFT_R}"/><path d="{BODY}"/>{PAW_L[0]}{PAW_R[0]}</g>')
     # 2. fills
     s.append(f'<g id="wisps" fill="url(#{p}tuft)"><path d="{TUFT_L}"/><path d="{TUFT_R}"/></g>')
@@ -119,7 +124,7 @@ def mark_full(dark_bg=False, ids=True):
     face = ['<g id="face">']
     for (cx, cy) in EYES:
         face.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{EYE_RX}" ry="{EYE_RY}" fill="{C["moon"]}"/>')
-        face.append(f'<ellipse cx="{cx+2}" cy="{cy+7}" rx="{PUP_RX}" ry="{PUP_RY}" fill="{C["ink"]}"/>')
+        face.append(f'<ellipse cx="{cx+2}" cy="{cy+7}" rx="{PUP_RX}" ry="{PUP_RY}" fill="url(#{p}pupil)"/>')
         face.append(f'<circle cx="{cx-8}" cy="{cy-6}" r="10" fill="#FFFFFF"/>')
         face.append(f'<circle cx="{cx+13}" cy="{cy+22}" r="5.5" fill="{C["gold"]}"/>')
     face.append(f'<ellipse cx="160" cy="290" rx="19" ry="11" fill="#FF96B4" fill-opacity="0.45"/>')
@@ -128,7 +133,7 @@ def mark_full(dark_bg=False, ids=True):
     face.append('</g>')
     s.extend(face)
     # 4. ember held in the paws
-    s.append(f'<g id="ember"><circle cx="256" cy="352" r="64" fill="url(#{p}halo)"/>'
+    s.append(f'<g id="ember"><circle cx="256" cy="352" r="78" fill="url(#{p}halo)"/>'
              f'<path d="{FLAME}" fill="url(#{p}flame)"/><path d="{FLAME_CORE}" fill="{C["core"]}"/></g>')
     s.append(f'<g id="paws" fill="{C["paw"]}">{PAW_L[0]}{PAW_R[0]}</g>')
     # 5. sparkles
@@ -194,7 +199,14 @@ def arc(cx, cy, r, a0, a1, h=H, caps=True):
 
 
 def ring(cx, cy, r, h=H):
-    return [ellipse_path(cx, cy, r + h, r + h) + " " + ellipse_path(cx, cy, r - h, r - h)]
+    """Filled ring (letter bowl with an open counter): outer circle one way, inner circle the other way,
+    so the counter stays open under both the nonzero and the even-odd fill rule."""
+    ro, ri = r + h, r - h
+    outer = (f"M{f(cx-ro)},{f(cy)} A{f(ro)},{f(ro)} 0 1 0 {f(cx+ro)},{f(cy)} "
+             f"A{f(ro)},{f(ro)} 0 1 0 {f(cx-ro)},{f(cy)} Z")
+    inner = (f"M{f(cx-ri)},{f(cy)} A{f(ri)},{f(ri)} 0 1 1 {f(cx+ri)},{f(cy)} "
+             f"A{f(ri)},{f(ri)} 0 1 1 {f(cx-ri)},{f(cy)} Z")
+    return [outer + " " + inner]
 
 
 def letter_P(x):
@@ -339,24 +351,24 @@ open(f"{OUT}/pijar-token-icon.svg", "w").write(svg(512, 512, tok, "Pijar token a
 
 # 16 px small-size cut, drawn on the pixel grid
 PIX = [
+    ".L............L.",
     ".LL..........LL.",
-    "..LL........LL..",
-    "...LDDDDDDDDL...",
+    "..LLDDDDDDDDLL..",
+    "...DBBBBBBBBD...",
     "..DBBBBBBBBBBD..",
-    ".DBBBBBBBBBBBBD.",
-    ".DBWWWWBBWWWWBD.",
+    ".DBBWWBBBBWWBBD.",
     ".DBWPPWBBWPPWBD.",
-    ".DBWPPWBBWPPWBD.",
-    ".DBWWWWBBWWWWBD.",
+    ".DBWPGWBBWGPWBD.",
+    ".DBBWWBBBBWWBBD.",
     ".DBBBBBUUBBBBBD.",
     ".DBBBBUOOUBBBBD.",
-    ".DBBBUOGGOUBBBD.",
-    ".DBBVVOGGOVVBBDD",
-    "..DBBVVOOVVBBBBD",
-    "...DDBBBBBBBBDD.",
-    ".....DDDDDDDD...",
+    ".DBBBUOGGOUBBBDD",
+    ".DBBVVOGGOVVBBBD",
+    "..DBBVVOOVVBBBD.",
+    "...DDBBBBBBBDD..",
+    ".....DDDDDDD....",
 ]
-PC = {"D": C["ink"], "B": "#4A37B4", "L": C["tuft"], "W": C["moon"], "P": C["ink"],
+PC = {"D": C["ink"], "B": C["body_top"], "L": C["tuft"], "W": C["moon"], "P": C["ink"],
       "G": C["gold"], "O": C["ember"], "V": C["paw"], "U": "#8A4C9E"}
 
 

@@ -11,7 +11,7 @@ artwork and its files for the Pijar project without restriction or attribution.
 
 Third-party elements
 - Typeface in the logo: none (letters are custom geometry, already outlines; the SVGs contain no <text>).
-- Caption font on the two PNG sheets only (comparison sheet, usage note): DejaVu Sans,
+- Caption font on the sheets only (comparison sheet PNG, usage note PNG and PDF): DejaVu Sans,
   Bitstream Vera / DejaVu free licence, permits commercial use. It is not part of the logo files.
 - Software used: Python, librsvg + cairo (render), Pillow (PNG sheets and favicon). Tools only; no
   assets taken from them.

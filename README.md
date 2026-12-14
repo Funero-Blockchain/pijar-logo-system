@@ -14,17 +14,19 @@ Primary lockup and standalone mark for **Pijar**, a night-spirit memecoin mascot
 
 ## Rationale
 - **Name.** *Pijar* is Indonesian for glowing or incandescent (as in *lampu pijar*). The whole system grows from that one idea: a small spirit of the night that keeps a warm ember alight.
-- **Family fit, original drawing.** Petang and Blanjet are round night spirits with wispy tendrils and glowing details on a deep night sky. Pijar keeps that family logic (night-spirit body, wavy smoke wisps, wide glowing eyes, sparkles, deep blue and purple) but has its own silhouette: a round head that trails into a single sideways wisp tail, two wavy smoke wisps on top and a trail of small smoke puffs, and the ember held in its paws rather than glowing eyes. It is a spirit creature, not a person.
+- **Family fit, original drawing.** Petang and Blanjet are round night spirits with wispy tendrils and glowing details on a deep night sky. Pijar keeps that family logic (night-spirit body, horn-like smoke wisps, wide glowing eyes, sparkles, deep blue and purple) but has its own silhouette: a round head that trails into a single sideways wisp tail, two wavy smoke wisps on top and a trail of small smoke puffs, and the ember held in its paws rather than glowing eyes. It is a spirit creature, not a person.
 - **For memecoin traders on GIWA Sepolia.** Traders mostly meet a token as a tiny round icon in a wallet, a DEX list or a chat. So the mark is face-forward with oversized eyes and one warm accent (the ember) that pops against the indigo body; it stays recognisable at 16 px through a dedicated pixel-grid cut, and a ready token disc is included. The gold PJR pill makes the ticker easy to spot in lists and screenshots.
 - **For the Numen testnet community.** A friendly mascot gives the community something to share in avatars, stickers and posts; the white and single-colour versions work on any banner or one-ink print.
 - **Soft warm glow on a deep blue and purple palette.** The ember lights the body from below (a warm radial underlight), and the same ember sits on the *i* of the wordmark, tying the type to the mascot.
-- **Lettering.** Custom rounded monoline letters, drawn as geometry (no font), heavy enough to read at 160 px wide.
+- **Eyes lit by the ember.** The pupils glow warm from below, as if they reflect the ember in the paws: the night-spirit family's glowing eyes, but motivated by the ember rather than copied.
+- **Crisp vector, not pixel art.** Petang and Blanjet are pixel illustrations; a logo system needs clean scaling from favicon to banner and one-ink print, so Pijar is drawn as vector shapes, and a separate pixel-grid cut keeps the family's pixel feel where it helps most (16 px).
+- **Lettering.** Custom rounded monoline letters with open counters, drawn as geometry (no font), heavy enough to read at 160 px wide.
 
 ## Usage (short)
 - Light backgrounds: full colour or single colour. Dark backgrounds: reversed or single colour white. Busy photos: token disc or white.
 - Clear space: x = one quarter of the mark height on every side.
 - Minimum size: lockup 160 px wide on screen (30 mm print); master mark from 24 px; use the 16 px cut from 16 to 23 px; print mark 8 mm.
-- Colour values: Night Ink #17123F, Spirit Indigo #4A38B0 to #1E1660, Wisp Violet #7C66EE, Paw Violet #6E5AE0, Lilac Rim #B3A3FF, Ember Orange #FF7A2F, Ember Gold #FFC85A, Ember Core #FFF3C4, Spirit White #F6F3FF, Night Sky #0E0C2B, Cheek Blush #FF96B4 (cheeks, 45% opacity).
+- Colour values: Night Ink #17123F, Spirit Indigo #4A38B0 to #1E1660, Wisp Violet #7C66EE, Paw Violet #6E5AE0, Lilac Rim #B3A3FF, Ember Orange #FF7A2F, Ember Gold #FFC85A, Ember Core #FFF3C4, Spirit White #F6F3FF, Night Sky #0E0C2B, Cheek Blush #FF96B4 (cheeks, 45% opacity); supporting tones Pupil Glow #8C2F4E, Ember Haze #8A4C9E (16 px cut), Dusk #2A1F6E (token disc), White #FFFFFF.
 - Full detail: [usage note PNG](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.png) or [PDF](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.pdf).
 
 ## Direct downloads (v2 release)
@@ -98,5 +100,6 @@ No third-party typeface, icon or stock element is in the logo; see [LICENSE.txt]
 | [`source/export.py`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/source/export.py) | Exports the PNGs, favicon, comparison sheet and usage note |
 | [`source/render.py`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/source/render.py) | SVG to PNG renderer (librsvg + cairo) |
 | [`LICENSE.txt`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/LICENSE.txt) | Rights and third-party disclosure |
+| [`README.md`](https://github.com/Funero-Blockchain/pijar-logo-system#readme) | This file: rationale, usage, manifest |
 
 Rebuild: `cd source && python3 gen.py svg && python3 export.py` (writes `svg/` and `out/`; needs librsvg GI bindings, pycairo and Pillow).
