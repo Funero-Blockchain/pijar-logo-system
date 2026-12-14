@@ -43,7 +43,10 @@ TUFT_L = "M204,126 C186,108 182,90 190,74 C198,58 186,44 172,36 C200,38 214,58 2
 TUFT_R = "M308,126 C326,108 330,90 322,74 C314,58 326,44 340,36 C312,38 298,58 304,78 C308,92 296,102 272,108 Z"
 PAW_L = ('<ellipse cx="220" cy="384" rx="27" ry="20" transform="rotate(-30 220 384)"/>', )
 PAW_R = ('<ellipse cx="292" cy="384" rx="27" ry="20" transform="rotate(30 292 384)"/>', )
-PUFFS = '<circle cx="462" cy="326" r="11"/><circle cx="476" cy="296" r="6.5"/>'
+# smoke puffs trailing off the tail tip: uneven ovals that shrink and fade
+PUFF_SHAPES = [(458, 334, 11, 7.5, -35, 0.9), (473, 311, 7.5, 5.5, -60, 0.6), (481, 292, 4.5, 3.5, -70, 0.35)]
+PUFFS = ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" transform="rotate({r} {x} {y})"/>' for x, y, a, b, r, o in PUFF_SHAPES)
+PUFFS_FADE = ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" transform="rotate({r} {x} {y})" fill-opacity="{o}"/>' for x, y, a, b, r, o in PUFF_SHAPES)
 FLAME = "M256,306 C271,324 286,338 286,356 A30,30 0 0 1 226,356 C226,338 241,324 256,306 Z"
 FLAME_CORE = "M256,334 C264,343 271,351 271,362 A15,15 0 0 1 241,362 C241,351 248,343 256,334 Z"
 EYES = [(208, 238), (304, 238)]
@@ -57,7 +60,7 @@ def star(cx, cy, r):
             f"Q{f(cx)},{f(cy)} {f(cx)},{f(cy-r)} Z")
 
 
-SPARKS = [(426, 132, 24), (84, 176, 15), (440, 290, 11)]
+SPARKS = [(426, 132, 24), (84, 176, 15), (446, 226, 11)]
 
 
 def ellipse_path(cx, cy, rx, ry):
@@ -104,12 +107,11 @@ def mark_full(dark_bg=False, ids=True):
 </defs>''')
     # 1. one continuous outline around the whole silhouette (drawn first, fills cover the inside)
     s.append(f'<g id="outline" fill="{outline}" stroke="{outline}" stroke-width="20" stroke-linejoin="round">'
-             f'<path d="{TUFT_L}"/><path d="{TUFT_R}"/><path d="{BODY}"/>{PAW_L[0]}{PAW_R[0]}</g>'
-             f'<g id="puff-outline" fill="{outline}" stroke="{outline}" stroke-width="14">{PUFFS}</g>')
+             f'<path d="{TUFT_L}"/><path d="{TUFT_R}"/><path d="{BODY}"/>{PAW_L[0]}{PAW_R[0]}</g>')
     # 2. fills
     s.append(f'<g id="wisps" fill="url(#{p}tuft)"><path d="{TUFT_L}"/><path d="{TUFT_R}"/></g>')
     s.append(f'<path id="body" d="{BODY}" fill="url(#{p}body)"/>')
-    s.append(f'<g id="puffs" fill="{C["tuft"]}">{PUFFS}</g>')
+    s.append(f'<g id="puffs" fill="{C["rim"] if dark_bg else C["tuft"]}">{PUFFS_FADE}</g>')
     s.append(f'<g id="glow" clip-path="url(#{p}clip)">'
              f'<rect x="60" y="150" width="400" height="320" fill="url(#{p}under)"/>'
              f'<path d="M150,150 C176,124 214,112 256,112" fill="none" stroke="{C["rim"]}" stroke-opacity="0.55" stroke-width="10" stroke-linecap="round"/></g>')
@@ -120,8 +122,8 @@ def mark_full(dark_bg=False, ids=True):
         face.append(f'<ellipse cx="{cx+2}" cy="{cy+7}" rx="{PUP_RX}" ry="{PUP_RY}" fill="{C["ink"]}"/>')
         face.append(f'<circle cx="{cx-8}" cy="{cy-6}" r="10" fill="#FFFFFF"/>')
         face.append(f'<circle cx="{cx+13}" cy="{cy+22}" r="5.5" fill="{C["gold"]}"/>')
-    face.append(f'<ellipse cx="160" cy="290" rx="19" ry="11" fill="#FF8C7A" fill-opacity="0.55"/>')
-    face.append(f'<ellipse cx="352" cy="290" rx="19" ry="11" fill="#FF8C7A" fill-opacity="0.55"/>')
+    face.append(f'<ellipse cx="160" cy="290" rx="19" ry="11" fill="#FF96B4" fill-opacity="0.45"/>')
+    face.append(f'<ellipse cx="352" cy="290" rx="19" ry="11" fill="#FF96B4" fill-opacity="0.45"/>')
     face.append(f'<path d="{MOUTH}" fill="none" stroke="{C["ink"]}" stroke-width="8" stroke-linecap="round"/>')
     face.append('</g>')
     s.extend(face)
@@ -140,7 +142,7 @@ def mark_mono(ink, ids=True, pfx="pj-mono"):
     background shows through (true knock-outs, works on any background)."""
     s = [f'''<defs><mask id="{pfx}-m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
   <g fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"><path d="{TUFT_L}"/><path d="{TUFT_R}"/><path d="{BODY}"/>{PAW_L[0]}{PAW_R[0]}</g>
-  <g fill="#fff" stroke="#fff" stroke-width="14">{PUFFS}</g>
+  <g fill="#fff">{PUFFS}</g>
   <path d="M150,150 C176,124 214,112 256,112" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round"/>
   <g fill="#000">''' +
          "".join(f'<ellipse cx="{cx}" cy="{cy}" rx="{EYE_RX}" ry="{EYE_RY}"/>' for cx, cy in EYES) +
@@ -337,9 +339,9 @@ open(f"{OUT}/pijar-token-icon.svg", "w").write(svg(512, 512, tok, "Pijar token a
 
 # 16 px small-size cut, drawn on the pixel grid
 PIX = [
-    "..L..........L..",
+    ".LL..........LL.",
     "..LL........LL..",
-    "...LLDDDDDDLL...",
+    "...LDDDDDDDDL...",
     "..DBBBBBBBBBBD..",
     ".DBBBBBBBBBBBBD.",
     ".DBWWWWBBWWWWBD.",
@@ -407,12 +409,12 @@ pix = open(f"{OUT}/pijar-mark-16px-cut.svg").read()
 pix_body = pix[pix.index("<rect"):pix.rindex("</svg>")]
 pix_rev = open(f"{OUT}/pijar-mark-16px-cut-reversed.svg").read()
 pix_rev_body = pix_rev[pix_rev.index("<rect"):pix_rev.rindex("</svg>")]
-src_layers.append(layer("Small-size cut 16 px, full colour", f'<g shape-rendering="crispEdges">{pix_body}</g>', f"translate({SRC_W-480},700) scale(20)"))
-src_layers.append(layer("Small-size cut 16 px, reversed", f'<g shape-rendering="crispEdges">{pix_rev_body}</g>', f"translate({SRC_W-480},1320) scale(20)"))
+src_layers.append(layer("Small-size cut 16 px, full colour", f'<g shape-rendering="crispEdges">{pix_body}</g>', f"translate({SRC_W-460},640) scale(12)"))
+src_layers.append(layer("Small-size cut 16 px, reversed", f'<g shape-rendering="crispEdges">{pix_rev_body}</g>', f"translate({SRC_W-460},1250) scale(12)"))
 pix_m = open(f"{OUT}/pijar-mark-16px-cut-single-color.svg").read()
-src_layers.append(layer("Small-size cut 16 px, single colour", f'<g shape-rendering="crispEdges">{pix_m[pix_m.index("<rect"):pix_m.rindex("</svg>")]}</g>', f"translate({SRC_W-700},860) scale(8)"))
+src_layers.append(layer("Small-size cut 16 px, single colour", f'<g shape-rendering="crispEdges">{pix_m[pix_m.index("<rect"):pix_m.rindex("</svg>")]}</g>', f"translate({SRC_W-240},640) scale(12)"))
 pix_w = open(f"{OUT}/pijar-mark-16px-cut-single-color-white.svg").read()
-src_layers.append(layer("Small-size cut 16 px, single colour white", f'<g shape-rendering="crispEdges">{pix_w[pix_w.index("<rect"):pix_w.rindex("</svg>")]}</g>', f"translate({SRC_W-300},1700) scale(10)"))
+src_layers.append(layer("Small-size cut 16 px, single colour white", f'<g shape-rendering="crispEdges">{pix_w[pix_w.index("<rect"):pix_w.rindex("</svg>")]}</g>', f"translate({SRC_W-240},1250) scale(12)"))
 source = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
           f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
           f'viewBox="0 0 {SRC_W} {SRC_H}" width="{SRC_W}" height="{SRC_H}">\n'

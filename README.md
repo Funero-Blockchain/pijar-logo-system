@@ -24,8 +24,12 @@ Primary lockup and standalone mark for **Pijar**, a night-spirit memecoin mascot
 - Light backgrounds: full colour or single colour. Dark backgrounds: reversed or single colour white. Busy photos: token disc or white.
 - Clear space: x = one quarter of the mark height on every side.
 - Minimum size: lockup 160 px wide on screen (30 mm print); master mark from 24 px; use the 16 px cut from 16 to 23 px; print mark 8 mm.
-- Colour values: Night Ink #17123F, Spirit Indigo #4A38B0 to #1E1660, Wisp Violet #7C66EE, Paw Violet #6E5AE0, Lilac Rim #B3A3FF, Ember Orange #FF7A2F, Ember Gold #FFC85A, Ember Core #FFF3C4, Spirit White #F6F3FF, Night Sky #0E0C2B, Ember Blush #FF8C7A (cheeks, 55% opacity).
-- Full detail: [usage note](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.png).
+- Colour values: Night Ink #17123F, Spirit Indigo #4A38B0 to #1E1660, Wisp Violet #7C66EE, Paw Violet #6E5AE0, Lilac Rim #B3A3FF, Ember Orange #FF7A2F, Ember Gold #FFC85A, Ember Core #FFF3C4, Spirit White #F6F3FF, Night Sky #0E0C2B, Cheek Blush #FF96B4 (cheeks, 45% opacity).
+- Full detail: [usage note PNG](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.png) or [PDF](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.pdf).
+
+## Direct downloads (v2 release)
+- [pijar-logo-system-v2.zip](https://github.com/Funero-Blockchain/pijar-logo-system/releases/download/v2/pijar-logo-system-v2.zip): every file in this repo
+- [pijar-comparison-sheet.png](https://github.com/Funero-Blockchain/pijar-logo-system/releases/download/v2/pijar-comparison-sheet.png) · [pijar-usage-note.png](https://github.com/Funero-Blockchain/pijar-logo-system/releases/download/v2/pijar-usage-note.png) · [pijar-usage-note.pdf](https://github.com/Funero-Blockchain/pijar-logo-system/releases/download/v2/pijar-usage-note.pdf)
 
 ## Licence and third-party disclosure
 No third-party typeface, icon or stock element is in the logo; see [LICENSE.txt](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/LICENSE.txt). Sheet captions only use DejaVu Sans (free licence).
@@ -35,6 +39,7 @@ No third-party typeface, icon or stock element is in the logo; see [LICENSE.txt]
 |---|---|
 | [`sheets/pijar-comparison-sheet.png`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-comparison-sheet.png) | Evidence: primary lockup at 160 px wide and standalone mark at 16 px (actual pixels, plus 8x zoom), on light and dark backgrounds; also 24-128 px and the token disc |
 | [`sheets/pijar-usage-note.png`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.png) | One-page usage note: variants, colour values (HEX and RGB), clear space, minimum practical size, backgrounds and misuse |
+| [`sheets/pijar-usage-note.pdf`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/sheets/pijar-usage-note.pdf) | The same one-page usage note as a PDF |
 | [`svg/pijar-logo-source.svg`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/svg/pijar-logo-source.svg) | Editable vector master: every variant as a named layer (Inkscape/Illustrator/Figma open it); no fonts, no linked files |
 | [`svg/pijar-lockup-full-color.svg`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/svg/pijar-lockup-full-color.svg) | Primary lockup, full colour, light backgrounds (SVG export) |
 | [`png/pijar-lockup-full-color-512.png`](https://raw.githubusercontent.com/Funero-Blockchain/pijar-logo-system/main/png/pijar-lockup-full-color-512.png) | Primary lockup, full colour, light backgrounds: transparent PNG 512 px wide |

@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
 <title>Pijar mark, 16 px cut, reversed for dark backgrounds</title>
+<rect x="1" y="0" width="1" height="1" fill="#7C66EE"/>
 <rect x="2" y="0" width="1" height="1" fill="#7C66EE"/>
 <rect x="13" y="0" width="1" height="1" fill="#7C66EE"/>
+<rect x="14" y="0" width="1" height="1" fill="#7C66EE"/>
 <rect x="2" y="1" width="1" height="1" fill="#7C66EE"/>
 <rect x="3" y="1" width="1" height="1" fill="#7C66EE"/>
 <rect x="12" y="1" width="1" height="1" fill="#7C66EE"/>
 <rect x="13" y="1" width="1" height="1" fill="#7C66EE"/>
 <rect x="3" y="2" width="1" height="1" fill="#7C66EE"/>
-<rect x="4" y="2" width="1" height="1" fill="#7C66EE"/>
+<rect x="4" y="2" width="1" height="1" fill="#B3A3FF"/>
 <rect x="5" y="2" width="1" height="1" fill="#B3A3FF"/>
 <rect x="6" y="2" width="1" height="1" fill="#B3A3FF"/>
 <rect x="7" y="2" width="1" height="1" fill="#B3A3FF"/>
 <rect x="8" y="2" width="1" height="1" fill="#B3A3FF"/>
 <rect x="9" y="2" width="1" height="1" fill="#B3A3FF"/>
 <rect x="10" y="2" width="1" height="1" fill="#B3A3FF"/>
-<rect x="11" y="2" width="1" height="1" fill="#7C66EE"/>
+<rect x="11" y="2" width="1" height="1" fill="#B3A3FF"/>
 <rect x="12" y="2" width="1" height="1" fill="#7C66EE"/>
 <rect x="2" y="3" width="1" height="1" fill="#B3A3FF"/>
 <rect x="3" y="3" width="1" height="1" fill="#4A37B4"/>

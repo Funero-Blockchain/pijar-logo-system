@@ -57,7 +57,7 @@ def text(d, xy, s, sz=18, bold=False, fill=INK):
     d.text(xy, s, font=font(sz, bold), fill=fill)
 
 
-W, H = 1640, 1240
+W, H = 1640, 1500
 sheet = Image.new("RGBA", (W, H), "#ECEAF5")
 d = ImageDraw.Draw(sheet)
 text(d, (40, 30), "Pijar logo system: comparison sheet at the acceptance sizes", 30, True)
@@ -68,7 +68,7 @@ panels = [("LIGHT BACKGROUND  #FFFFFF", "#FFFFFF", INK, "full-color", "single-co
 PW = 760
 for i, (title, bg, fg, v_full, v_one, cut_full, cut_one) in enumerate(panels):
     x0, y0 = 40 + i * (PW + 40), 120
-    d.rounded_rectangle((x0, y0, x0 + PW, y0 + 1080), 18, fill=bg, outline="#CFCBE3")
+    d.rounded_rectangle((x0, y0, x0 + PW, y0 + 1340), 18, fill=bg, outline="#CFCBE3")
     text(d, (x0 + 30, y0 + 24), title, 19, True, fg)
     # lockups at 160 px wide
     text(d, (x0 + 30, y0 + 70), "Primary lockup at 160 px wide (actual size)", 18, True, fg)
@@ -76,11 +76,15 @@ for i, (title, bg, fg, v_full, v_one, cut_full, cut_one) in enumerate(panels):
         lk = img(f"{SVG}/pijar-lockup-{v}.svg", 160)
         sheet.alpha_composite(lk, (x0 + 30 + j * 230, y0 + 110))
         text(d, (x0 + 30 + j * 230, y0 + 110 + lk.height + 8), f"{v}, {lk.width} x {lk.height} px", 14, False, fg)
+    lk160 = img(f"{SVG}/pijar-lockup-{v_full}.svg", 160)
+    text(d, (x0 + 30, y0 + 232), "The same 160 px lockup pixels, enlarged 3x (nearest neighbour)", 16, False, fg)
+    z3 = lk160.resize((lk160.width * 3, lk160.height * 3), Image.NEAREST)
+    sheet.alpha_composite(z3, (x0 + 30, y0 + 262))
     lk = img(f"{SVG}/pijar-lockup-{v_full}.svg", 320)
-    text(d, (x0 + 30, y0 + 232), "Same lockup at 320 px wide", 16, False, fg)
-    sheet.alpha_composite(lk, (x0 + 30, y0 + 262))
+    text(d, (x0 + 30, y0 + 492), "Same lockup at 320 px wide (actual pixels)", 16, False, fg)
+    sheet.alpha_composite(lk, (x0 + 30, y0 + 522))
     # mark at 16 px: master, 16 px cut, one colour
-    yy = y0 + 420
+    yy = y0 + 680
     text(d, (x0 + 30, yy), "Standalone mark at 16 px (actual size) and 8x zoom of the same pixels", 18, True, fg)
     items = [("master mark", img(f"{SVG}/pijar-mark-{v_full}.svg", 16)),
              ("16 px cut (use this <24 px)", pix(f"{SVG}/pijar-mark-16px-cut{cut_full}.svg", 16)),
@@ -94,7 +98,7 @@ for i, (title, bg, fg, v_full, v_one, cut_full, cut_one) in enumerate(panels):
         sheet.alpha_composite(z, (cx, yy + 76))
         text(d, (cx, yy + 214), lab, 14, False, fg)
     # larger app sizes
-    yy = y0 + 700
+    yy = y0 + 960
     text(d, (x0 + 30, yy), "Mark at 24, 32, 48, 64 and 128 px (actual size)", 18, True, fg)
     cx = x0 + 30
     for s in (24, 32, 48, 64, 128):
@@ -106,11 +110,11 @@ for i, (title, bg, fg, v_full, v_one, cut_full, cut_one) in enumerate(panels):
     sheet.alpha_composite(m, (cx + 20, yy + 40 + 64))
     text(d, (cx + 20, yy + 178), "64, one colour", 14, False, fg)
     tok = img(f"{SVG}/pijar-token-icon.svg", 48)
-    text(d, (x0 + 30, y0 + 925), "Token / app icon disc at 48 and 32 px", 18, True, fg)
-    sheet.alpha_composite(tok, (x0 + 30, y0 + 965))
-    sheet.alpha_composite(img(f"{SVG}/pijar-token-icon.svg", 32), (x0 + 100, y0 + 981))
-    sheet.alpha_composite(img(f"{SVG}/pijar-token-icon.svg", 16), (x0 + 156, y0 + 997))
-    text(d, (x0 + 180, y0 + 995), "16", 14, False, fg)
+    text(d, (x0 + 30, y0 + 1185), "Token / app icon disc at 48 and 32 px", 18, True, fg)
+    sheet.alpha_composite(tok, (x0 + 30, y0 + 1225))
+    sheet.alpha_composite(img(f"{SVG}/pijar-token-icon.svg", 32), (x0 + 100, y0 + 1241))
+    sheet.alpha_composite(img(f"{SVG}/pijar-token-icon.svg", 16), (x0 + 156, y0 + 1257))
+    text(d, (x0 + 180, y0 + 1255), "16", 14, False, fg)
 sheet.convert("RGB").save(f"{OUT}/sheets/pijar-comparison-sheet.png")
 
 # ------------------------------------------------------------ usage note (one page)
@@ -142,7 +146,7 @@ cols = [("Night Ink", "#17123F", "outline, wordmark, one-colour ink"), ("Spirit 
         ("Paw Violet", "#6E5AE0", "paws"), ("Lilac Rim", "#B3A3FF", "outline on dark, highlights"),
         ("Ember Orange", "#FF7A2F", "ember, glow, i-dot base"), ("Ember Gold", "#FFC85A", "ember top, ticker pill, sparkles"),
         ("Ember Core", "#FFF3C4", "flame core"), ("Spirit White", "#F6F3FF", "eyes, wordmark on dark"),
-        ("Night Sky", "#0E0C2B", "dark backgrounds, token disc"), ("Ember Blush", "#FF8C7A", "cheeks, at 55% opacity")]
+        ("Night Sky", "#0E0C2B", "dark backgrounds, token disc"), ("Cheek Blush", "#FF96B4", "cheeks, at 45% opacity")]
 for k, (n, hx, use) in enumerate(cols):
     cx, cy = 60 + (k % 2) * 750, y + 50 + (k // 2) * 62
     r, g, b = (int(hx[i:i + 2], 16) for i in (1, 3, 5))
@@ -204,4 +208,5 @@ for k, n in enumerate(notes):
 text(d, (60, H - 50), "Logo artwork and lettering: original, drawn in code for this brief; no fonts or stock elements. "
      "Captions on this page: DejaVu Sans (free licence).", 15, fill="#77729A")
 u.convert("RGB").save(f"{OUT}/sheets/pijar-usage-note.png")
+u.convert("RGB").save(f"{OUT}/sheets/pijar-usage-note.pdf", resolution=150.0)
 print("export ok")
