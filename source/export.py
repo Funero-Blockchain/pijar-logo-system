@@ -189,7 +189,7 @@ text(d, (mx - xm, my + 220 + xm + 8), "mark: x = 1/4 of 220 = 55 px", 15, fill="
 y = 1854
 text(d, (60, y), "4  Minimum practical size", 26, True)
 rows = [("Primary lockup, screen", "160 px wide (tested, see comparison sheet); below that use the mark"),
-        ("PJR ticker pill", "reads fully from about 240 px lockup width; smaller, it is a colour cue"),
+        ("PJR ticker pill", "letters about 10 px tall when the lockup is 160 px wide"),
         ("Primary lockup, print", "30 mm wide"),
         ("Mark, master artwork", "24 px and up (app icon, avatar, token list)"),
         ("Mark, 16 to 23 px", "use the 16 px cut (pixel grid) files: favicon, tab, tiny token rows"),

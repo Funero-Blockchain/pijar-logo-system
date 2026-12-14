@@ -45,6 +45,7 @@
 <ellipse cx="352" cy="290" rx="19" ry="11" fill="#FF96B4" fill-opacity="0.45"/>
 <path d="M244,284 Q256,295 268,284" fill="none" stroke="#17123F" stroke-width="8" stroke-linecap="round"/>
 </g>
+<g id="ember-specks"><circle cx="216" cy="318" r="4.5" fill="#FFC85A" fill-opacity="0.9"/><circle cx="298" cy="310" r="3.5" fill="#FFC85A" fill-opacity="0.75"/><circle cx="281" cy="296" r="2.5" fill="#FFF3C4" fill-opacity="0.8"/></g>
 <g id="ember"><circle cx="256" cy="352" r="78" fill="url(#pj-rev-halo)"/><path d="M256,306 C271,324 286,338 286,356 A30,30 0 0 1 226,356 C226,338 241,324 256,306 Z" fill="url(#pj-rev-flame)"/><path d="M256,334 C264,343 271,351 271,362 A15,15 0 0 1 241,362 C241,351 248,343 256,334 Z" fill="#FFF3C4"/></g>
 <g id="paws" fill="#6E5AE0"><ellipse cx="220" cy="384" rx="27" ry="20" transform="rotate(-30 220 384)"/><ellipse cx="292" cy="384" rx="27" ry="20" transform="rotate(30 292 384)"/></g>
 <g id="sparkles"><path d="M426,108 Q426,132 450,132 Q426,132 426,156 Q426,132 402,132 Q426,132 426,108 Z" fill="#FFC85A"/><path d="M84,161 Q84,176 99,176 Q84,176 84,191 Q84,176 69,176 Q84,176 84,161 Z" fill="#B3A3FF"/><path d="M446,215 Q446,226 457,226 Q446,226 446,237 Q446,226 435,226 Q446,226 446,215 Z" fill="#FFC85A"/></g>

@@ -7,6 +7,7 @@ share one construction. No fonts, no linked files, no third-party artwork:
 the wordmark letters are built from filled geometric primitives.
 """
 import math
+import re
 import os
 import sys
 
@@ -133,6 +134,10 @@ def mark_full(dark_bg=False, ids=True):
     face.append('</g>')
     s.extend(face)
     # 4. ember held in the paws
+    s.append(f'<g id="ember-specks">'
+             f'<circle cx="216" cy="318" r="4.5" fill="{C["gold"]}" fill-opacity="0.9"/>'
+             f'<circle cx="298" cy="310" r="3.5" fill="{C["gold"]}" fill-opacity="0.75"/>'
+             f'<circle cx="281" cy="296" r="2.5" fill="{C["core"]}" fill-opacity="0.8"/></g>')
     s.append(f'<g id="ember"><circle cx="256" cy="352" r="78" fill="url(#{p}halo)"/>'
              f'<path d="{FLAME}" fill="url(#{p}flame)"/><path d="{FLAME_CORE}" fill="{C["core"]}"/></g>')
     s.append(f'<g id="paws" fill="{C["paw"]}">{PAW_L[0]}{PAW_R[0]}</g>')
@@ -273,7 +278,7 @@ LK_H = 512
 MARK_S = 1.0                 # mark drawn at 512
 WM_S = 1.38                  # wordmark scale
 WM_X, WM_Y = 548, 118        # wordmark origin (cap top)
-TK_S = 0.42
+TK_S = 0.5
 PILL_PAD_X, PILL_H = 26, 140 * TK_S + 30
 PILL_W = TK_W * TK_S + 2 * PILL_PAD_X
 PILL_X, PILL_Y = WM_X + WM_W * WM_S - PILL_W, WM_Y + 140 * WM_S + 26
@@ -384,8 +389,8 @@ def pixel_svg(colmap, title):
 
 
 open(f"{OUT}/pijar-mark-16px-cut.svg", "w").write(pixel_svg(PC, "Pijar mark, 16 px small-size cut (pixel grid)"))
-mono_pc = {k: (C["ink"] if k in "DBLPGOVU" else None) for k in PC}
-for k in "WGO": mono_pc[k] = None
+# one colour: eye whites become ink, pupils and glints are cut out (solid eye holes); the ember is cut out
+mono_pc = {k: (C["ink"] if k in "DBLWVU" else None) for k in PC}
 open(f"{OUT}/pijar-mark-16px-cut-single-color.svg", "w").write(pixel_svg(mono_pc, "Pijar mark, 16 px cut, single colour"))
 print("ok", OUT, "wordmark width", round(WM_W), "ticker width", round(TK_W))
 rev_pc = dict(PC); rev_pc["D"] = C["rim"]
@@ -402,7 +407,8 @@ def scoped(body, uid):
 
 def layer(label, body, transform=""):
     t = f' transform="{transform}"' if transform else ""
-    return (f'<g inkscape:groupmode="layer" inkscape:label="{label}" id="layer-{label.lower().replace(" ", "-").replace(",", "")}"{t}>\n'
+    lid = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+    return (f'<g inkscape:groupmode="layer" inkscape:label="{label}" id="layer-{lid}"{t}>\n'
             f'{body}\n</g>')
 
 
