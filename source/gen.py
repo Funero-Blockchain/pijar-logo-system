@@ -76,9 +76,10 @@ def ellipse_path(cx, cy, rx, ry):
 
 
 def pupil_path(cx, cy):
-    """One-colour pupil: large solid pupil with one catch-light cut out (even-odd)."""
-    px, py = cx + 1, cy + 11
-    return (ellipse_path(px, py, 27, 31) + " " + ellipse_path(px - 9, py - 11, 9, 9))
+    """One-colour pupil: a solid ink pupil, smaller than the eye hole and set low (looking down at
+    the ember), so a clear ring of eye white stays open around it even at 24 px. No catch-light hole:
+    at small sizes a sub-pixel hole only greys the pupil."""
+    return ellipse_path(cx + 3, cy + 12, 19, 24)
 
 
 MOUTH = "M244,284 Q256,295 268,284"
@@ -365,7 +366,7 @@ PIX = [
     "..DBBBBBBBBD....",
     ".DBBBBBBBBBBD...",
     "DBBWWBBBBWWBBD..",
-    "DBWGPWBBWGPWBD..",
+    "DBWQPWBBWQPWBD..",
     "DBWPPWBBWPPWBD..",
     "DBBWWBBBBWWBBD.L",
     "DBBBBBBBBBBBBD..",
@@ -377,7 +378,7 @@ PIX = [
     "....DDDDDD......",
 ]
 PC = {"D": C["ink"], "B": C["body_top"], "L": C["tuft"], "W": C["moon"], "P": C["ink"],
-      "G": C["gold"], "O": C["ember"], "V": C["paw"], "U": "#8A4C9E"}
+      "Q": C["gold"], "G": C["gold"], "O": C["ember"], "V": C["paw"], "U": "#8A4C9E"}
 
 
 def pixel_svg(colmap, title):
@@ -402,8 +403,10 @@ def pixel_svg(colmap, title):
 
 
 open(f"{OUT}/pijar-mark-16px-cut.svg", "w").write(pixel_svg(PC, "Pijar mark, 16 px small-size cut (pixel grid)"))
-# one colour: eye whites become ink, pupils and glints are cut out (solid eye holes); the 2x2 flame core is cut out, paws stay ink
-mono_pc = {k: (C["ink"] if k in "DBLWVUO" else None) for k in PC}
+# one colour, same construction as the one-colour master: eye whites and the 2x2 flame core are cut out,
+# pupils (with their ember-glint pixel Q), body, wisps and paws stay ink
+mono_pc = {k: (C["ink"] if k in "DBLPQVUO" else None) for k in PC}
+
 open(f"{OUT}/pijar-mark-16px-cut-single-color.svg", "w").write(pixel_svg(mono_pc, "Pijar mark, 16 px cut, single colour"))
 print("ok", OUT, "wordmark width", round(WM_W), "ticker width", round(TK_W))
 rev_pc = dict(PC); rev_pc["D"] = C["rim"]

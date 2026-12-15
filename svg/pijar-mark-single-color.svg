@@ -12,6 +12,6 @@
   <g fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke"><ellipse cx="220" cy="384" rx="27" ry="20" transform="rotate(-30 220 384)"/><ellipse cx="292" cy="384" rx="27" ry="20" transform="rotate(30 292 384)"/></g>
 </mask></defs>
 <rect id="silhouette" x="0" y="0" width="512" height="512" fill="#17123F" mask="url(#pj-mono-m)"/>
-<g id="pupils" fill="#17123F" fill-rule="evenodd"><path d="M182,249 A27,31 0 1 0 236,249 A27,31 0 1 0 182,249 Z M191,238 A9,9 0 1 0 209,238 A9,9 0 1 0 191,238 Z"/><path d="M278,249 A27,31 0 1 0 332,249 A27,31 0 1 0 278,249 Z M287,238 A9,9 0 1 0 305,238 A9,9 0 1 0 287,238 Z"/></g>
+<g id="pupils" fill="#17123F" fill-rule="evenodd"><path d="M192,250 A19,24 0 1 0 230,250 A19,24 0 1 0 192,250 Z"/><path d="M288,250 A19,24 0 1 0 326,250 A19,24 0 1 0 288,250 Z"/></g>
 <g id="sparkles" fill="#17123F"><path d="M426,108 Q426,132 450,132 Q426,132 426,156 Q426,132 402,132 Q426,132 426,108 Z"/><path d="M84,161 Q84,176 99,176 Q84,176 84,191 Q84,176 69,176 Q84,176 84,161 Z"/><path d="M66,311 Q66,322 77,322 Q66,322 66,333 Q66,322 55,322 Q66,322 66,311 Z"/></g>
 </svg>

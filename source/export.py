@@ -57,26 +57,39 @@ def text(d, xy, s, sz=18, bold=False, fill=INK):
     d.text(xy, s, font=font(sz, bold), fill=fill)
 
 
-W, H = 1640, 1500
+def dashed(d, box, fill, dash=3):
+    """Dashed 1 px rectangle drawn just outside box = (x1, y1, x2, y2), so it never touches the artwork."""
+    x1, y1, x2, y2 = box
+    for xx in range(x1, x2 + 1, dash * 2):
+        d.line((xx, y1, min(xx + dash - 1, x2), y1), fill=fill)
+        d.line((xx, y2, min(xx + dash - 1, x2), y2), fill=fill)
+    for yy in range(y1, y2 + 1, dash * 2):
+        d.line((x1, yy, x1, min(yy + dash - 1, y2)), fill=fill)
+        d.line((x2, yy, x2, min(yy + dash - 1, y2)), fill=fill)
+
+
+W, H = 1640, 1680
 sheet = Image.new("RGBA", (W, H), "#ECEAF5")
 d = ImageDraw.Draw(sheet)
 text(d, (40, 30), "Pijar logo system: comparison sheet at the acceptance sizes", 30, True)
 text(d, (40, 74), "Every small item below is placed at actual pixel size (no scaling). View this image at 100%. "
-     "Zoom boxes repeat the same pixels: 8x for the 16 px marks, 3x for the 160 px lockup.", 17, fill="#4A4470")
+     "Zoom boxes repeat the same pixels (nearest neighbour): 8x at 16 px, 3x elsewhere.", 17, fill="#4A4470")
 panels = [("LIGHT BACKGROUND  #FFFFFF", "#FFFFFF", INK, "full-color", "single-color", "", "-single-color"),
           ("DARK BACKGROUND  #0E0C2B", NIGHT, MOON, "reversed", "single-color-white", "-reversed", "-single-color-white")]
 PW = 760
 for i, (title, bg, fg, v_full, v_one, cut_full, cut_one) in enumerate(panels):
     x0, y0 = 40 + i * (PW + 40), 120
-    d.rounded_rectangle((x0, y0, x0 + PW, y0 + 1340), 18, fill=bg, outline="#CFCBE3")
+    d.rounded_rectangle((x0, y0, x0 + PW, y0 + 1520), 18, fill=bg, outline="#CFCBE3")
     text(d, (x0 + 30, y0 + 24), title, 19, True, fg)
     # lockups at 160 px wide
     text(d, (x0 + 30, y0 + 70), "Primary lockup at 160 px wide (actual size)", 18, True, fg)
     for j, v in enumerate((v_full, v_one)):
         lk = img(f"{SVG}/pijar-lockup-{v}.svg", 160)
         sheet.alpha_composite(lk, (x0 + 30 + j * 230, y0 + 110))
+        dashed(d, (x0 + 29 + j * 230, y0 + 109, x0 + 30 + j * 230 + lk.width, y0 + 110 + lk.height), "#9C95C9")
         text(d, (x0 + 30 + j * 230, y0 + 110 + lk.height + 8), f"{v}, {lk.width} x {lk.height} px", 14, False, fg)
     lk160 = img(f"{SVG}/pijar-lockup-{v_full}.svg", 160)
+    text(d, (x0 + 30, y0 + 210), "Dashed line = edge of the 160 x 70 px file (transparent margin included).", 13, False, "#8A84B5")
     text(d, (x0 + 30, y0 + 232), "The same 160 px lockup pixels, enlarged 3x (nearest neighbour)", 16, False, fg)
     z3 = lk160.resize((lk160.width * 3, lk160.height * 3), Image.NEAREST)
     sheet.alpha_composite(z3, (x0 + 30, y0 + 262))
@@ -106,15 +119,25 @@ for i, (title, bg, fg, v_full, v_one, cut_full, cut_one) in enumerate(panels):
         sheet.alpha_composite(m, (cx, yy + 40 + (128 - s)))
         text(d, (cx, yy + 178), f"{s}", 14, False, fg)
         cx += s + 36
-    m = img(f"{SVG}/pijar-mark-{v_one}.svg", 64)
-    sheet.alpha_composite(m, (cx + 20, yy + 40 + 64))
-    text(d, (cx + 20, yy + 178), "64, one colour", 14, False, fg)
+    # one-colour mark at small app sizes, plus a 3x zoom of the 32 px pixels
+    yy = y0 + 1185
+    text(d, (x0 + 30, yy), "One-colour mark at 24, 32, 48 and 64 px, and 32 px at 3x", 18, True, fg)
+    cx = x0 + 30
+    for s in (24, 32, 48, 64):
+        m = img(f"{SVG}/pijar-mark-{v_one}.svg", s)
+        sheet.alpha_composite(m, (cx, yy + 40 + (96 - s)))
+        text(d, (cx, yy + 146), f"{s}", 14, False, fg)
+        cx += s + 36
+    m = img(f"{SVG}/pijar-mark-{v_one}.svg", 32)
+    sheet.alpha_composite(m.resize((96, 96), Image.NEAREST), (cx + 10, yy + 40))
+    d.rectangle((cx + 9, yy + 39, cx + 106, yy + 136), outline="#9C95C9")
+    text(d, (cx + 10, yy + 146), "32 px, 3x", 14, False, fg)
     tok = img(f"{SVG}/pijar-token-icon.svg", 48)
-    text(d, (x0 + 30, y0 + 1185), "Token / app icon disc at 48, 32 and 16 px", 18, True, fg)
-    sheet.alpha_composite(tok, (x0 + 30, y0 + 1225))
-    sheet.alpha_composite(img(f"{SVG}/pijar-token-icon.svg", 32), (x0 + 100, y0 + 1241))
-    sheet.alpha_composite(img(f"{SVG}/pijar-token-icon.svg", 16), (x0 + 156, y0 + 1257))
-    text(d, (x0 + 180, y0 + 1255), "16", 14, False, fg)
+    text(d, (x0 + 30, y0 + 1365), "Token / app icon disc at 48, 32 and 16 px", 18, True, fg)
+    sheet.alpha_composite(tok, (x0 + 30, y0 + 1405))
+    sheet.alpha_composite(img(f"{SVG}/pijar-token-icon.svg", 32), (x0 + 100, y0 + 1421))
+    sheet.alpha_composite(img(f"{SVG}/pijar-token-icon.svg", 16), (x0 + 156, y0 + 1437))
+    text(d, (x0 + 180, y0 + 1435), "16", 14, False, fg)
 sheet.convert("RGB").save(f"{OUT}/sheets/pijar-comparison-sheet.png")
 
 # ------------------------------------------------------------ usage note (one page)
@@ -159,8 +182,9 @@ for k, (n, hx, use) in enumerate(cols):
 # 3. clear space
 y = 1274
 text(d, (60, y), "3  Clear space", 26, True)
-text(d, (60, y + 42), "x = one quarter of the mark height. Keep x clear on every side of the lockup and of the mark "
-     "(sparkles sit inside the artwork box).", 18, fill="#4A4470")
+text(d, (60, y + 40), "x = one quarter of the height of the mark's square artwork box (512-unit box: x = 128 units).", 17, fill="#4A4470")
+text(d, (60, y + 64), "The lockup has the same height, so its x is the same. Keep x clear on every side (sparkles sit inside the box).",
+     17, fill="#4A4470")
 lk = img(f"{SVG}/pijar-lockup-full-color.svg", 640)
 mh = lk.height
 x_unit = mh // 4
@@ -183,7 +207,7 @@ xm = 55
 d.rectangle((mx - xm, my - xm, mx + 220 + xm, my + 220 + xm), fill="#F4F1FF")
 d.rectangle((mx, my, mx + 220, my + 220), fill="#FFFFFF")
 u.alpha_composite(mk, (mx, my))
-text(d, (mx - xm, my + 220 + xm + 8), "mark: x = 1/4 of 220 = 55 px", 15, fill="#4A4470")
+text(d, (mx - xm, my + 220 + xm + 8), "mark box 220 px: x = 220 / 4 = 55 px", 15, fill="#4A4470")
 
 # 4. minimum size
 y = 1854
@@ -193,7 +217,7 @@ rows = [("Primary lockup, screen", "160 px wide (tested, see comparison sheet); 
         ("Primary lockup, print", "30 mm wide"),
         ("Mark, master artwork", "24 px and up (app icon, avatar, token list)"),
         ("Mark, 16 to 23 px", "use the 16 px cut (pixel grid) files: favicon, tab, tiny token rows"),
-        ("Mark, one colour", "32 px and up; smaller, use the one-colour 16 px cut"),
+        ("Mark, one colour", "24 px and up, like the master; below 24 px use the one-colour 16 px cut"),
         ("Mark, print", "8 mm high; one colour below 12 mm")]
 for k, (a, b) in enumerate(rows):
     text(d, (60, y + 48 + k * 36), a, 18, True)
